@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>🌸 جنات - مساعدتي الدراسية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --p1: #d63384;
+  --p2: #e91e8c;
+  --p3: #ff4db8;
+  --p4: #ff85c8;
+  --p5: #ffd6ec;
+  --p6: #fff0f8;
+  --lav: #c084fc;
+  --lav2: #a855f7;
+  --gold: #f59e0b;
+  --green: #10b981;
+  --red: #ef4444;
+  --dark: #4a0e2e;
+  --mid: #7c2d52;
+  --light: #be185d;
+  --bg: #fce7f3;
+  --card: rgba(255,255,255,0.92);
+  --shadow: 0 8px 32px rgba(214,51,132,0.15);
+  --shadow-lg: 0 20px 60px rgba(214,51,132,0.22);
+  --radius: 24px;
+  --radius-sm: 16px;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Tajawal', sans-serif;
+  background: #fce7f3;
+  color: var(--dark);
+}
+
+#app {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #fce7f3 0%, #fdf2f8 40%, #fce7f3 100%);
+}
+
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  animation: orbFloat 8s ease-in-out infinite;
+}
+.bg-orb:nth-child(1) { width: 300px; height: 300px; background: rgba(233,30,140,0.12); top: -100px; right: -100px; animation-delay: 0s; }
+.bg-orb:nth-child(2) { width: 250px; height: 250px; background: rgba(192,132,252,0.1); bottom: -80px; left: -80px; animation-delay: 3s; }
+.bg-orb:nth-child(3) { width: 180px; height: 180px; background: rgba(255,133,200,0.12); top: 40%; left: 50%; animation-delay: 6s; }
+@keyframes orbFloat {
+  0%,100% { transform: translate(0,0) scale(1); }
+  33% { transform: translate(20px,-20px) scale(1.05); }
+  66% { transform: translate(-10px,15px) scale(0.95); }
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+  overflow: hidden;
+  will-change: transform, opacity;
+  transition: transform 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.4s cubic-bezier(0.4,0,0.2,1);
+  transform: translateX(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scroll-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding-bottom: 2rem;
+}
+.scroll-body::-webkit-scrollbar { display: none; }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.2rem 0.8rem;
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+}
+.topbar-title {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--dark);
+  flex: 1;
+  text-align: center;
+}
+.back-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: var(--card);
+  border: none;
+  border-radius: 50px;
+  padding: 0.55rem 1rem;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--p1);
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(214,51,132,0.12);
+  transition: all 0.2s;
+  flex-shrink: 0;
+  min-width: 70px;
+}
+.back-pill:active { transform: scale(0.95); }
+.back-pill svg { width:16px; height:16px; }
+.topbar-spacer { min-width: 70px; }
+
+#s-welcome {
+  background: linear-gradient(160deg, #fce7f3, #fdf2f8, #ede9fe);
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+}
+.welcome-glass {
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 36px;
+  border: 1.5px solid rgba(255,255,255,0.9);
+  box-shadow: var(--shadow-lg);
+  padding: 2.5rem 2rem 2rem;
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+}
+.kitty-wrap { position: relative; display: inline-block; margin-bottom: 1.2rem; }
+.kitty-svg-main {
+  width: 140px; height: 140px;
+  animation: kittyFloat 3s ease-in-out infinite;
+  filter: drop-shadow(0 12px 24px rgba(233,30,140,0.25));
+}
+@keyframes kittyFloat {
+  0%,100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+.star-badge { position: absolute; top: -4px; left: -4px; font-size: 1.5rem; animation: starSpin 4s linear infinite; }
+@keyframes starSpin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.2); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+.heart-badge { position: absolute; bottom: 8px; right: -8px; font-size: 1.3rem; animation: heartPulse 1.5s ease-in-out infinite; }
+@keyframes heartPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+.welcome-name {
+  font-size: 2.2rem; font-weight: 900; line-height: 1.1; margin-bottom: 0.3rem;
+  background: linear-gradient(135deg, var(--p1), var(--lav));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.welcome-sub { font-size: 0.95rem; color: var(--mid); font-weight: 600; margin-bottom: 1.2rem; }
+.kitty-bubble {
+  background: linear-gradient(135deg, var(--p6), #f5f0ff);
+  border-radius: 20px; padding: 0.9rem 1.1rem; margin-bottom: 1.5rem;
+  border-right: 3px solid var(--p2); font-size: 1rem; font-weight: 700;
+  color: var(--dark); line-height: 1.5; text-align: right;
+}
+.kitty-bubble span { color: var(--p2); }
+.btn-main {
+  display: block; width: 100%;
+  background: linear-gradient(135deg, var(--p2), var(--lav));
+  color: white; border: none; border-radius: 50px; padding: 1rem;
+  font-family: 'Tajawal', sans-serif; font-size: 1.15rem; font-weight: 800;
+  cursor: pointer; box-shadow: 0 6px 24px rgba(233,30,140,0.3); transition: all 0.25s;
+}
+.btn-main:active { transform: scale(0.97); }
+
+#s-today {
+  background: linear-gradient(160deg, #fce7f3, #fdf2f8, #ede9fe);
+  align-items: center; justify-content: center; padding: 2rem 1.5rem;
+}
+.today-glass {
+  background: rgba(255,255,255,0.8); backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px); border-radius: 36px;
+  border: 1.5px solid rgba(255,255,255,0.9); box-shadow: var(--shadow-lg);
+  padding: 2rem 1.5rem; width: 100%; max-width: 360px; text-align: center;
+}
+.today-kitty { width: 80px; animation: kittyFloat 3s ease-in-out infinite; margin-bottom: 0.8rem; }
+.today-q { font-size: 1.6rem; font-weight: 900; color: var(--dark); margin-bottom: 1.5rem; line-height: 1.3; }
+.today-q span { color: var(--p2); }
+.opt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+.opt-card {
+  background: linear-gradient(135deg, var(--p6), #f5f0ff);
+  border: 1.5px solid rgba(233,30,140,0.12); border-radius: 20px;
+  padding: 1.1rem 0.6rem; cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+  font-family: 'Tajawal', sans-serif; font-weight: 700; font-size: 0.92rem;
+  color: var(--dark); display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+}
+.opt-card .oi { font-size: 2rem; }
+.opt-card:active { background: linear-gradient(135deg, var(--p2), var(--lav)); color: white; border-color: transparent; transform: scale(0.95); }
+
+#s-home { background: linear-gradient(160deg, #fce7f3, #fdf2f8); }
+.home-header { padding: 1.2rem 1.2rem 0.5rem; display: flex; align-items: center; gap: 0.8rem; flex-shrink: 0; }
+.home-avatar { width: 48px; height: 48px; animation: kittyFloat 3s ease-in-out infinite; }
+.home-greeting { flex: 1; }
+.home-greeting .hg-name { font-size: 1.1rem; font-weight: 900; color: var(--dark); }
+.home-greeting .hg-sub { font-size: 0.82rem; color: var(--mid); font-weight: 600; }
+.home-points {
+  background: linear-gradient(135deg, var(--gold), #fbbf24); color: white;
+  border-radius: 50px; padding: 0.4rem 0.9rem; font-size: 0.9rem; font-weight: 800;
+  box-shadow: 0 3px 12px rgba(245,158,11,0.3);
+}
+.home-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0.5rem 1rem 1.5rem; }
+.home-scroll::-webkit-scrollbar { display: none; }
+.section-label { font-size: 0.8rem; font-weight: 800; color: var(--mid); text-transform: uppercase; letter-spacing: 1px; margin: 1rem 0 0.6rem; padding-right: 0.2rem; }
+.feat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem; }
+.feat-card {
+  background: var(--card); border-radius: var(--radius); padding: 1.2rem 1rem;
+  cursor: pointer; box-shadow: var(--shadow); border: 1.5px solid rgba(255,255,255,0.8);
+  transition: all 0.28s cubic-bezier(0.4,0,0.2,1);
+  position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 0.4rem; min-height: 110px;
+}
+.feat-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: var(--radius) var(--radius) 0 0; }
+.feat-card.c1::after { background: linear-gradient(90deg, var(--p1), var(--p3)); }
+.feat-card.c2::after { background: linear-gradient(90deg, var(--lav2), var(--lav)); }
+.feat-card.c3::after { background: linear-gradient(90deg, var(--gold), #fb923c); }
+.feat-card.c4::after { background: linear-gradient(90deg, var(--green), #34d399); }
+.feat-card.c5::after { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+.feat-card.c6::after { background: linear-gradient(90deg, #ec4899, #f43f5e); }
+.feat-card.c7::after { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+.feat-card:active { transform: scale(0.97); box-shadow: 0 4px 16px rgba(214,51,132,0.1); }
+.fc-icon { font-size: 2rem; }
+.fc-name { font-size: 1rem; font-weight: 800; color: var(--dark); }
+.fc-desc { font-size: 0.75rem; color: var(--mid); font-weight: 600; }
+.feat-card.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 1rem; min-height: auto; padding: 1rem 1.2rem; }
+.feat-card.wide .fc-text { flex: 1; }
+
+.inner-screen { background: linear-gradient(160deg, #fce7f3, #fdf2f8); }
+
+.subj-list { padding: 0 1rem; display: flex; flex-direction: column; gap: 0.7rem; }
+.subj-row {
+  background: var(--card); border-radius: var(--radius-sm); padding: 1rem 1.2rem;
+  display: flex; align-items: center; gap: 1rem; box-shadow: var(--shadow);
+  border: 1.5px solid rgba(255,255,255,0.8); cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+.subj-row:active { transform: scale(0.98); }
+.subj-icon { font-size: 1.9rem; flex-shrink: 0; }
+.subj-info { flex: 1; }
+.subj-name { font-size: 1.05rem; font-weight: 800; color: var(--dark); }
+.subj-tag { font-size: 0.76rem; color: var(--mid); font-weight: 600; margin-top: 0.1rem; }
+.subj-arrow { color: var(--p4); font-size: 1.1rem; transform: scaleX(-1); display: inline-block; }
+
+.detail-pad { padding: 0 1rem; }
+.detail-hero { background: linear-gradient(135deg, var(--p1), var(--lav)); border-radius: var(--radius); padding: 1.5rem; text-align: center; color: white; margin-bottom: 1rem; }
+.detail-hero .dh-icon { font-size: 3rem; margin-bottom: 0.4rem; }
+.detail-hero .dh-name { font-size: 1.3rem; font-weight: 900; }
+.link-card {
+  background: var(--card); border-radius: var(--radius-sm); padding: 1.1rem 1.2rem;
+  display: flex; align-items: center; gap: 1rem; box-shadow: var(--shadow);
+  text-decoration: none; color: var(--dark); margin-bottom: 0.75rem;
+  border: 1.5px solid rgba(255,255,255,0.8); transition: all 0.25s;
+}
+.link-card:active { transform: scale(0.97); }
+.link-card .lc-icon { font-size: 1.8rem; flex-shrink: 0; }
+.link-card .lc-text { flex: 1; }
+.link-card .lc-title { font-size: 1rem; font-weight: 800; }
+.link-card .lc-sub { font-size: 0.78rem; color: var(--mid); font-weight: 600; margin-top: 0.1rem; }
+.link-card .lc-arr { color: var(--p3); font-size: 1.1rem; transform: scaleX(-1); display: inline-block; }
+.link-card.youtube { border-right: 3px solid #ff0000; }
+.link-card.site { border-right: 3px solid var(--p2); }
+
+.exam-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; padding: 0 1rem; }
+.exam-card {
+  background: var(--card); border-radius: var(--radius-sm); padding: 1.1rem 0.8rem;
+  text-align: center; cursor: pointer; box-shadow: var(--shadow);
+  border: 1.5px solid rgba(255,255,255,0.8); transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+  display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+}
+.exam-card .ec-icon { font-size: 2rem; }
+.exam-card .ec-name { font-size: 0.95rem; font-weight: 800; color: var(--dark); }
+.exam-card:active { transform: scale(0.95); background: linear-gradient(135deg, var(--p2), var(--lav)); }
+.exam-card:active .ec-name { color: white; }
+
+.diff-selector { display: flex; gap: 0.5rem; padding: 0 1rem; margin-bottom: 1rem; }
+.diff-btn {
+  flex: 1; border: 2px solid var(--p5); background: var(--card); border-radius: 50px;
+  padding: 0.5rem 0.3rem; font-family: 'Tajawal', sans-serif; font-size: 0.82rem;
+  font-weight: 700; color: var(--mid); cursor: pointer; transition: all 0.2s; text-align: center;
+}
+.diff-btn.active { background: linear-gradient(135deg, var(--p2), var(--lav)); color: white; border-color: transparent; }
+
+.quiz-pad { padding: 0 1rem; }
+.quiz-info-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--card); border-radius: 50px; padding: 0.6rem 1rem;
+  margin-bottom: 1rem; box-shadow: var(--shadow); font-size: 0.85rem; font-weight: 700; color: var(--mid);
+}
+.quiz-info-bar .qi-subj { color: var(--p1); font-weight: 800; }
+.progress-dots { display: flex; gap: 6px; }
+.pdot { width: 8px; height: 8px; border-radius: 50%; background: var(--p5); transition: all 0.3s; }
+.pdot.done { background: var(--green); }
+.pdot.current { background: var(--p2); transform: scale(1.3); }
+.pdot.wrong-dot { background: var(--red); }
+.q-card { background: var(--card); border-radius: var(--radius); padding: 1.3rem; box-shadow: var(--shadow); margin-bottom: 0.8rem; border: 1.5px solid rgba(255,255,255,0.8); }
+.q-num { font-size: 0.78rem; font-weight: 800; color: var(--p3); margin-bottom: 0.5rem; }
+.q-text { font-size: 1rem; font-weight: 700; color: var(--dark); line-height: 1.6; }
+.answers-stack { display: flex; flex-direction: column; gap: 0.55rem; }
+.ans-btn {
+  background: linear-gradient(135deg, var(--p6), #f5f0ff);
+  border: 1.5px solid rgba(233,30,140,0.1); border-radius: 14px;
+  padding: 0.85rem 1rem; font-family: 'Tajawal', sans-serif; font-size: 0.95rem;
+  font-weight: 600; color: var(--dark); cursor: pointer; text-align: right;
+  transition: all 0.2s; width: 100%; display: flex; align-items: center; gap: 0.6rem;
+}
+.ans-btn .ab-letter {
+  width: 28px; height: 28px; background: var(--p5); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 800; color: var(--p1); flex-shrink: 0;
+}
+.ans-btn:active:not(:disabled) { transform: scale(0.98); }
+.ans-btn.sel-correct { background: linear-gradient(135deg, #dcfce7, #bbf7d0); border-color: var(--green); color: #14532d; }
+.ans-btn.sel-correct .ab-letter { background: var(--green); color: white; }
+.ans-btn.sel-wrong { background: linear-gradient(135deg, #fee2e2, #fecaca); border-color: var(--red); color: #7f1d1d; }
+.ans-btn.sel-wrong .ab-letter { background: var(--red); color: white; }
+.ans-btn.show-correct { background: linear-gradient(135deg, #dcfce7, #bbf7d0); border-color: var(--green); }
+.ans-btn.show-correct .ab-letter { background: var(--green); color: white; }
+.next-btn {
+  width: 100%; background: linear-gradient(135deg, var(--p2), var(--lav)); color: white;
+  border: none; border-radius: 50px; padding: 0.95rem; font-family: 'Tajawal', sans-serif;
+  font-size: 1.05rem; font-weight: 800; cursor: pointer;
+  box-shadow: 0 6px 20px rgba(233,30,140,0.25); transition: all 0.2s; margin-top: 0.5rem; display: none;
+}
+.next-btn.show { display: block; }
+.next-btn:active { transform: scale(0.97); }
+
+.result-glass {
+  background: rgba(255,255,255,0.9); backdrop-filter: blur(20px); border-radius: 32px;
+  padding: 2.5rem 1.5rem; text-align: center; box-shadow: var(--shadow-lg); margin: 0 1rem;
+}
+.res-emoji { font-size: 4rem; display: block; margin-bottom: 0.8rem; animation: kittyFloat 2s ease-in-out infinite; }
+.res-score { font-size: 3.5rem; font-weight: 900; background: linear-gradient(135deg, var(--p1), var(--lav)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.res-of { font-size: 1rem; color: var(--mid); font-weight: 700; margin-bottom: 0.8rem; }
+.res-msg { font-size: 1.05rem; font-weight: 700; color: var(--dark); margin-bottom: 1.5rem; line-height: 1.5; }
+.res-btns { display: flex; gap: 0.7rem; flex-direction: column; }
+.btn-retry {
+  background: linear-gradient(135deg, var(--p2), var(--lav)); color: white; border: none;
+  border-radius: 50px; padding: 0.9rem; font-family: 'Tajawal', sans-serif;
+  font-size: 1rem; font-weight: 800; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(233,30,140,0.25); transition: all 0.2s;
+}
+.btn-retry:active { transform: scale(0.97); }
+.btn-outline {
+  background: transparent; color: var(--p1); border: 2px solid var(--p4); border-radius: 50px;
+  padding: 0.85rem; font-family: 'Tajawal', sans-serif; font-size: 1rem; font-weight: 800; cursor: pointer; transition: all 0.2s;
+}
+
+.bank-pad { padding: 0 1rem; }
+.bank-empty { text-align: center; padding: 3rem 1rem; color: var(--mid); }
+.bank-empty .be-icon { font-size: 3.5rem; margin-bottom: 0.8rem; }
+.bank-empty p { font-size: 1rem; font-weight: 700; line-height: 1.6; }
+.bank-filters { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.5rem; margin-bottom: 0.8rem; scrollbar-width: none; }
+.bank-filters::-webkit-scrollbar { display: none; }
+.bf-chip {
+  flex-shrink: 0; background: var(--card); border: 1.5px solid var(--p5); border-radius: 50px;
+  padding: 0.4rem 0.9rem; font-family: 'Tajawal', sans-serif; font-size: 0.82rem;
+  font-weight: 700; color: var(--mid); cursor: pointer; transition: all 0.2s;
+}
+.bf-chip.active { background: linear-gradient(135deg, var(--p2), var(--lav)); color: white; border-color: transparent; }
+.err-card {
+  background: var(--card); border-radius: var(--radius-sm); padding: 1.1rem;
+  margin-bottom: 0.7rem; box-shadow: var(--shadow);
+  border: 1.5px solid rgba(255,255,255,0.8); border-right: 3px solid var(--red);
+}
+.err-card .ec-meta { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+.ec-subj-badge { background: var(--p5); color: var(--p1); border-radius: 50px; padding: 0.2rem 0.7rem; font-size: 0.75rem; font-weight: 800; }
+.ec-times { font-size: 0.75rem; color: var(--red); font-weight: 700; margin-right: auto; }
+.err-q { font-size: 0.92rem; font-weight: 700; color: var(--dark); line-height: 1.5; margin-bottom: 0.6rem; }
+.err-answers { display: flex; flex-direction: column; gap: 0.3rem; }
+.err-my-ans { background: #fee2e2; border-radius: 10px; padding: 0.4rem 0.8rem; font-size: 0.82rem; font-weight: 700; color: #7f1d1d; }
+.err-correct-ans { background: #dcfce7; border-radius: 10px; padding: 0.4rem 0.8rem; font-size: 0.82rem; font-weight: 700; color: #14532d; }
+.err-date { font-size: 0.72rem; color: var(--mid); margin-top: 0.4rem; font-weight: 500; }
+.err-retry-btn {
+  background: none; border: 1.5px solid var(--p4); border-radius: 50px;
+  padding: 0.3rem 0.8rem; font-family: 'Tajawal', sans-serif; font-size: 0.8rem;
+  font-weight: 700; color: var(--p1); cursor: pointer; margin-top: 0.6rem; transition: all 0.2s;
+}
+.err-retry-btn:active { background: var(--p2); color: white; }
+
+.notes-pad { padding: 0 1rem; }
+.note-compose { background: var(--card); border-radius: var(--radius); padding: 1.1rem; box-shadow: var(--shadow); margin-bottom: 1rem; }
+.note-compose textarea {
+  width: 100%; min-height: 100px; border: 1.5px solid var(--p5); border-radius: 14px;
+  padding: 0.8rem 1rem; font-family: 'Tajawal', sans-serif; font-size: 0.95rem;
+  font-weight: 500; color: var(--dark); background: var(--p6); resize: none;
+  outline: none; line-height: 1.7; transition: border-color 0.2s;
+}
+.note-compose textarea:focus { border-color: var(--p3); }
+.note-compose textarea::placeholder { color: var(--p4); }
+.note-actions { display: flex; gap: 0.6rem; margin-top: 0.7rem; }
+.note-save-btn {
+  flex: 1; background: linear-gradient(135deg, var(--p2), var(--lav)); color: white;
+  border: none; border-radius: 50px; padding: 0.75rem; font-family: 'Tajawal', sans-serif;
+  font-size: 0.95rem; font-weight: 800; cursor: pointer;
+  box-shadow: 0 4px 16px rgba(233,30,140,0.2); transition: all 0.2s;
+}
+.note-tag-select {
+  background: var(--p6); border: 1.5px solid var(--p5); border-radius: 50px;
+  padding: 0.5rem 0.8rem; font-family: 'Tajawal', sans-serif; font-size: 0.85rem;
+  font-weight: 700; color: var(--mid); outline: none; cursor: pointer;
+}
+.note-item {
+  background: var(--card); border-radius: var(--radius-sm); padding: 1rem 1.1rem;
+  margin-bottom: 0.7rem; box-shadow: var(--shadow);
+  border: 1.5px solid rgba(255,255,255,0.8); border-right: 3px solid var(--p3); position: relative;
+}
+.note-item .ni-tag { font-size: 0.73rem; font-weight: 800; color: var(--p2); background: var(--p6); border-radius: 50px; padding: 0.15rem 0.6rem; display: inline-block; margin-bottom: 0.4rem; }
+.note-item .ni-text { font-size: 0.9rem; color: var(--dark); font-weight: 500; line-height: 1.6; white-space: pre-wrap; }
+.note-item .ni-date { font-size: 0.72rem; color: var(--mid); margin-top: 0.4rem; }
+.note-del { position: absolute; top: 0.8rem; left: 0.8rem; background: none; border: none; cursor: pointer; font-size: 1rem; opacity: 0.4; transition: opacity 0.2s; }
+.note-del:hover { opacity: 1; }
+
+.prog-pad { padding: 0 1rem; }
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1rem; }
+.stat-card { background: var(--card); border-radius: var(--radius-sm); padding: 1.1rem; text-align: center; box-shadow: var(--shadow); }
+.stat-card .sc-val { font-size: 2rem; font-weight: 900; background: linear-gradient(135deg, var(--p1), var(--lav)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.stat-card .sc-label { font-size: 0.78rem; color: var(--mid); font-weight: 700; margin-top: 0.2rem; }
+.perf-card { background: var(--card); border-radius: var(--radius-sm); padding: 1.1rem; box-shadow: var(--shadow); margin-bottom: 0.75rem; }
+.perf-card h4 { font-size: 0.9rem; font-weight: 800; color: var(--dark); margin-bottom: 0.8rem; }
+.perf-row { margin-bottom: 0.7rem; }
+.perf-row .pr-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem; }
+.perf-row .pr-name { font-size: 0.85rem; font-weight: 700; color: var(--dark); }
+.perf-row .pr-pct { font-size: 0.82rem; font-weight: 800; color: var(--p2); }
+.perf-bar { height: 8px; background: var(--p5); border-radius: 50px; overflow: hidden; }
+.perf-fill { height: 100%; background: linear-gradient(90deg, var(--p2), var(--lav)); border-radius: 50px; transition: width 1s ease; }
+.hist-card { background: var(--card); border-radius: var(--radius-sm); padding: 1.1rem; box-shadow: var(--shadow); margin-bottom: 0.75rem; }
+.hist-card h4 { font-size: 0.9rem; font-weight: 800; color: var(--dark); margin-bottom: 0.8rem; }
+.hist-item { display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0.8rem; background: var(--p6); border-radius: 12px; margin-bottom: 0.5rem; }
+.hi-left { display: flex; flex-direction: column; gap: 0.1rem; }
+.hi-subj { font-size: 0.88rem; font-weight: 800; color: var(--dark); }
+.hi-date { font-size: 0.72rem; color: var(--mid); font-weight: 600; }
+.hi-score { font-size: 1rem; font-weight: 900; padding: 0.3rem 0.8rem; border-radius: 50px; }
+.hi-score.good { background: #dcfce7; color: #14532d; }
+.hi-score.mid { background: #fef9c3; color: #713f12; }
+.hi-score.low { background: #fee2e2; color: #7f1d1d; }
+
+.daily-pad { padding: 0 1rem; }
+.daily-hero { background: linear-gradient(135deg, var(--p1), var(--lav)); border-radius: var(--radius); padding: 2rem 1.5rem; text-align: center; color: white; margin-bottom: 1rem; box-shadow: var(--shadow-lg); }
+.daily-kitty-anim { font-size: 3.5rem; display: block; animation: kittyFloat 3s ease-in-out infinite; margin-bottom: 0.8rem; }
+.daily-msg { font-size: 1.1rem; font-weight: 700; line-height: 1.7; }
+.daily-name { font-size: 1.25rem; font-weight: 900; }
+.quote-card { background: var(--card); border-radius: var(--radius-sm); padding: 1.3rem; box-shadow: var(--shadow); margin-bottom: 0.75rem; text-align: center; }
+.qc-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+.qc-text { font-size: 1rem; font-weight: 700; color: var(--dark); line-height: 1.6; font-style: italic; }
+.qc-author { font-size: 0.8rem; color: var(--mid); margin-top: 0.4rem; font-weight: 600; }
+.tip-card { background: linear-gradient(135deg, var(--p6), #f5f0ff); border-radius: var(--radius-sm); padding: 1.1rem; box-shadow: var(--shadow); border-right: 3px solid var(--lav); }
+.tc-title { font-size: 0.85rem; font-weight: 800; color: var(--lav2); margin-bottom: 0.4rem; }
+.tc-text { font-size: 0.9rem; font-weight: 600; color: var(--dark); line-height: 1.6; }
+
+.qbank-pad { padding: 0 1rem; }
+.qb-item { background: var(--card); border-radius: var(--radius-sm); padding: 1.1rem; margin-bottom: 0.7rem; box-shadow: var(--shadow); border-right: 3px solid var(--gold); }
+.qb-num { font-size: 0.75rem; font-weight: 800; color: var(--gold); margin-bottom: 0.4rem; }
+.qb-text { font-size: 0.93rem; font-weight: 700; color: var(--dark); line-height: 1.5; margin-bottom: 0.6rem; }
+.qb-reveal { background: none; border: 1.5px solid var(--gold); border-radius: 50px; padding: 0.3rem 0.9rem; font-family: 'Tajawal', sans-serif; font-size: 0.82rem; font-weight: 700; color: var(--mid); cursor: pointer; transition: all 0.2s; }
+.qb-reveal:active { background: var(--gold); color: white; }
+.qb-answer { background: #dcfce7; border-radius: 10px; padding: 0.5rem 0.8rem; font-size: 0.85rem; font-weight: 700; color: #14532d; margin-top: 0.6rem; display: none; }
+
+.loading-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3rem 1.5rem; text-align: center; }
+.loading-kitty-anim { font-size: 3rem; animation: kittyFloat 1s ease-in-out infinite; margin-bottom: 1rem; }
+.loading-text { font-size: 1rem; font-weight: 700; color: var(--mid); }
+.dots-loader { display: inline-flex; gap: 4px; margin-top: 0.5rem; }
+.dots-loader span { width: 8px; height: 8px; background: var(--p3); border-radius: 50%; animation: dotPulse 1.2s ease-in-out infinite; }
+.dots-loader span:nth-child(2) { animation-delay: 0.2s; }
+.dots-loader span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dotPulse { 0%,80%,100% { transform: scale(0.7); opacity: 0.4; } 40% { transform: scale(1); opacity: 1; } }
+@keyframes fadeSlideIn { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: translateY(0); } }
+
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(74,14,46,0.5); backdrop-filter: blur(4px);
+  z-index: 500; display: flex; align-items: center; justify-content: center;
+  padding: 1.5rem; opacity: 0; pointer-events: none; transition: opacity 0.25s;
+}
+.modal-overlay.show { opacity: 1; pointer-events: all; }
+.modal-box { background: white; border-radius: var(--radius); padding: 2rem 1.5rem; text-align: center; max-width: 320px; width: 100%; box-shadow: var(--shadow-lg); }
+.modal-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+.modal-title { font-size: 1.1rem; font-weight: 900; color: var(--dark); margin-bottom: 0.4rem; }
+.modal-sub { font-size: 0.88rem; font-weight: 600; color: var(--mid); margin-bottom: 1.5rem; line-height: 1.5; }
+.modal-btns { display: flex; gap: 0.7rem; }
+.modal-cancel { flex: 1; background: var(--p6); border: 2px solid var(--p5); border-radius: 50px; padding: 0.75rem; font-family: 'Tajawal', sans-serif; font-size: 0.95rem; font-weight: 800; color: var(--mid); cursor: pointer; }
+.modal-confirm { flex: 1; background: linear-gradient(135deg, var(--red), #f87171); border: none; border-radius: 50px; padding: 0.75rem; font-family: 'Tajawal', sans-serif; font-size: 0.95rem; font-weight: 800; color: white; cursor: pointer; box-shadow: 0 4px 16px rgba(239,68,68,0.3); }
+
+#toast {
+  position: fixed; bottom: 2rem; left: 50%;
+  transform: translateX(-50%) translateY(120%);
+  background: linear-gradient(135deg, var(--dark), var(--mid)); color: white;
+  padding: 0.75rem 1.5rem; border-radius: 50px; font-family: 'Tajawal', sans-serif;
+  font-size: 0.95rem; font-weight: 700; box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  z-index: 999; transition: transform 0.4s cubic-bezier(0.4,0,0.2,1); white-space: nowrap;
+}
+#toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ===== CHAT SCREEN ===== */
+.chat-wrap { display: flex; flex-direction: column; height: 100%; padding: 0; overflow: hidden; }
+.chat-messages-area { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0.8rem 1rem; display: flex; flex-direction: column; gap: 0.8rem; overscroll-behavior: contain; }
+.chat-messages-area::-webkit-scrollbar { display: none; }
+.chat-row { display: flex; align-items: flex-end; gap: 0.5rem; }
+.chat-row.kitty-row { flex-direction: row; }
+.chat-row.user-row { flex-direction: row-reverse; }
+.chat-avatar-sm { width: 32px; height: 32px; flex-shrink: 0; }
+.chat-bubble { max-width: 78%; padding: 0.8rem 1.1rem; font-size: 0.93rem; font-weight: 600; line-height: 1.65; word-break: break-word; }
+.chat-bubble.kitty-bubble-msg { background: linear-gradient(135deg, #fff0f8, #f5f0ff); border: 1.5px solid rgba(233,30,140,0.12); color: var(--dark); border-radius: 20px 20px 20px 4px; }
+.chat-bubble.user-bubble-msg { background: linear-gradient(135deg, var(--p2), var(--lav)); color: white; border-radius: 20px 20px 4px 20px; }
+.chat-typing { display: flex; gap: 4px; align-items: center; padding: 0.8rem 1.1rem; }
+.chat-typing span { width: 8px; height: 8px; background: var(--p3); border-radius: 50%; animation: dotPulse 1.2s ease-in-out infinite; display: inline-block; }
+.chat-typing span:nth-child(2) { animation-delay: 0.2s; }
+.chat-typing span:nth-child(3) { animation-delay: 0.4s; }
+.chat-input-area { padding: 0.75rem 1rem 1rem; background: rgba(255,255,255,0.85); backdrop-filter: blur(12px); border-top: 1px solid rgba(233,30,140,0.1); display: flex; gap: 0.6rem; align-items: flex-end; flex-shrink: 0; }
+.chat-input-area textarea { flex: 1; border: 1.5px solid var(--p5); border-radius: 20px; padding: 0.75rem 1rem; font-family: 'Tajawal', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--dark); background: var(--p6); resize: none; outline: none; line-height: 1.5; max-height: 100px; overflow-y: auto; transition: border-color 0.2s; }
+.chat-input-area textarea:focus { border-color: var(--p3); }
+.chat-input-area textarea::placeholder { color: var(--p4); }
+.chat-send-btn { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--p2), var(--lav)); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(233,30,140,0.3); flex-shrink: 0; transition: all 0.2s; }
+.chat-send-btn:active { transform: scale(0.92); }
+.chat-send-btn svg { width: 18px; height: 18px; }
+.chat-welcome-msg { background: linear-gradient(135deg, #fff0f8, #f5f0ff); border: 1.5px solid rgba(233,30,140,0.12); color: var(--dark); border-radius: 20px 20px 4px 20px; padding: 0.9rem 1.1rem; font-size: 0.93rem; font-weight: 600; line-height: 1.65; max-width: 78%; }
+
+/* ===== EXAM SCHEDULE ===== */
+.exam-sched-icon {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white; border-radius: 50%; width: 52px; height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; cursor: pointer; box-shadow: 0 4px 16px rgba(102,126,234,0.4);
+  transition: all 0.25s; flex-shrink: 0;
+}
+.exam-sched-icon:active { transform: scale(0.92); }
+.sched-modal-overlay {
+  position: fixed; inset: 0; background: rgba(74,14,46,0.55); backdrop-filter: blur(6px);
+  z-index: 600; display: flex; align-items: flex-end; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.sched-modal-overlay.show { opacity: 1; pointer-events: all; }
+.sched-modal-box {
+  background: linear-gradient(160deg, #fce7f3, #fdf2f8);
+  border-radius: 32px 32px 0 0; width: 100%; max-width: 480px;
+  padding: 1.5rem 1.2rem 2.5rem; max-height: 90vh; overflow-y: auto;
+  transform: translateY(100%); transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+.sched-modal-overlay.show .sched-modal-box { transform: translateY(0); }
+.sched-drag-bar { width: 40px; height: 4px; background: var(--p4); border-radius: 4px; margin: 0 auto 1.2rem; }
+.sched-title { font-size: 1.3rem; font-weight: 900; color: var(--dark); text-align: center; margin-bottom: 0.3rem; }
+.sched-subtitle { font-size: 0.82rem; color: var(--mid); font-weight: 600; text-align: center; margin-bottom: 1.2rem; }
+.countdown-hero {
+  background: linear-gradient(135deg, var(--p2), var(--lav));
+  border-radius: var(--radius); padding: 1.2rem; text-align: center; margin-bottom: 1rem; color: white;
+}
+.cd-label { font-size: 0.82rem; font-weight: 700; opacity: 0.85; margin-bottom: 0.4rem; }
+.cd-exam-name { font-size: 1.05rem; font-weight: 900; margin-bottom: 0.6rem; }
+.cd-numbers { display: flex; gap: 0.5rem; justify-content: center; align-items: center; }
+.cd-unit { background: rgba(255,255,255,0.2); border-radius: 12px; padding: 0.5rem 0.8rem; min-width: 54px; }
+.cd-num { font-size: 1.8rem; font-weight: 900; line-height: 1; }
+.cd-lbl { font-size: 0.65rem; opacity: 0.8; margin-top: 0.2rem; }
+.cd-sep { font-size: 1.5rem; font-weight: 900; opacity: 0.6; }
+.cd-today { font-size: 1rem; font-weight: 800; opacity: 0.9; }
+.sched-add-form {
+  background: var(--card); border-radius: var(--radius-sm); padding: 1rem;
+  box-shadow: var(--shadow); margin-bottom: 1rem;
+}
+.sched-form-title { font-size: 0.82rem; font-weight: 800; color: var(--mid); margin-bottom: 0.7rem; }
+.sched-input {
+  width: 100%; border: 1.5px solid var(--p5); border-radius: 12px; padding: 0.6rem 0.9rem;
+  font-family: 'Tajawal', sans-serif; font-size: 0.9rem; font-weight: 600; color: var(--dark);
+  background: var(--p6); outline: none; margin-bottom: 0.5rem; transition: border-color 0.2s;
+}
+.sched-input:focus { border-color: var(--p3); }
+.sched-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.5rem; }
+.sched-add-btn {
+  width: 100%; background: linear-gradient(135deg, var(--p2), var(--lav)); color: white;
+  border: none; border-radius: 50px; padding: 0.75rem; font-family: 'Tajawal', sans-serif;
+  font-size: 0.95rem; font-weight: 800; cursor: pointer; transition: all 0.2s;
+}
+.sched-add-btn:active { transform: scale(0.97); }
+.exam-item {
+  background: var(--card); border-radius: var(--radius-sm); padding: 0.9rem 1rem;
+  display: flex; align-items: center; gap: 0.8rem; box-shadow: var(--shadow);
+  margin-bottom: 0.6rem; border: 1.5px solid rgba(255,255,255,0.8);
+  position: relative; overflow: hidden;
+}
+.exam-item.past { opacity: 0.5; }
+.exam-item .ei-color { width: 4px; border-radius: 4px; align-self: stretch; flex-shrink: 0; }
+.exam-item .ei-info { flex: 1; }
+.exam-item .ei-name { font-size: 0.95rem; font-weight: 800; color: var(--dark); }
+.exam-item .ei-date { font-size: 0.78rem; color: var(--mid); font-weight: 600; margin-top: 0.15rem; }
+.exam-item .ei-countdown { font-size: 0.8rem; font-weight: 800; padding: 0.2rem 0.7rem; border-radius: 50px; }
+.ei-countdown.soon { background: #fee2e2; color: #dc2626; }
+.ei-countdown.medium { background: #fef3c7; color: #d97706; }
+.ei-countdown.far { background: #dcfce7; color: #16a34a; }
+.ei-countdown.today { background: linear-gradient(135deg,var(--p2),var(--lav)); color: white; }
+.ei-del { background: none; border: none; font-size: 1rem; cursor: pointer; padding: 0.2rem; opacity: 0.5; transition: opacity 0.2s; }
+.ei-del:hover { opacity: 1; }
+.sched-empty { text-align: center; padding: 1.5rem; color: var(--mid); font-size: 0.9rem; font-weight: 700; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="bg-orb"></div>
+  <div class="bg-orb"></div>
+  <div class="bg-orb"></div>
+
+  <!-- WELCOME -->
+  <div class="screen" id="s-welcome">
+    <div style="display:flex;align-items:center;justify-content:center;height:100%;padding:1.5rem;">
+      <div class="welcome-glass">
+        <div class="kitty-wrap">
+          <svg class="kitty-svg-main" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="100" cy="155" rx="55" ry="48" fill="#fff0f8" stroke="#ffb8d9" stroke-width="1.5"/>
+            <circle cx="100" cy="90" r="62" fill="white" stroke="#ffb8d9" stroke-width="1.5"/>
+            <polygon points="50,45 34,12 70,38" fill="white" stroke="#ffb8d9" stroke-width="1.5"/>
+            <polygon points="150,45 166,12 130,38" fill="white" stroke="#ffb8d9" stroke-width="1.5"/>
+            <polygon points="53,43 41,20 67,37" fill="#ffcce8"/>
+            <polygon points="147,43 159,20 133,37" fill="#ffcce8"/>
+            <ellipse cx="78" cy="90" rx="7" ry="7.5" fill="#2d1b33"/>
+            <ellipse cx="122" cy="90" rx="7" ry="7.5" fill="#2d1b33"/>
+            <circle cx="81" cy="87" r="2.5" fill="white"/>
+            <circle cx="125" cy="87" r="2.5" fill="white"/>
+            <ellipse cx="100" cy="105" rx="4.5" ry="3.5" fill="#ff85c8"/>
+            <line x1="58" y1="100" x2="90" y2="106" stroke="#e0b0c0" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="58" y1="110" x2="90" y2="110" stroke="#e0b0c0" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="110" y1="106" x2="142" y2="100" stroke="#e0b0c0" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="110" y1="110" x2="142" y2="110" stroke="#e0b0c0" stroke-width="1.5" stroke-linecap="round"/>
+            <polygon points="138,58 152,46 152,70" fill="#d63384"/>
+            <polygon points="166,58 152,46 152,70" fill="#d63384"/>
+            <ellipse cx="152" cy="58" rx="8" ry="8" fill="#ff4db8"/>
+            <path d="M52,160 Q100,135 148,160 L150,195 Q100,208 50,195 Z" fill="#ffd6ec" stroke="#ffb8d9" stroke-width="1"/>
+            <circle cx="82" cy="168" r="3" fill="#ff85c8" opacity="0.6"/>
+            <circle cx="100" cy="163" r="3" fill="#ff85c8" opacity="0.6"/>
+            <circle cx="118" cy="168" r="3" fill="#ff85c8" opacity="0.6"/>
+            <path d="M78,175 Q100,185 122,175" fill="none" stroke="#ff85c8" stroke-width="1.5"/>
+          </svg>
+          <span class="star-badge">⭐</span>
+          <span class="heart-badge">💗</span>
+        </div>
+        <div class="welcome-name">أهلاً جنات! 🌸</div>
+        <div class="welcome-sub">مساعدتك الدراسية الشخصية</div>
+        <div class="kitty-bubble">
+          حبيبتي جنات! 🎀<br>
+          أنا <span>هيلو كيتي</span> مساعدتك الدراسية،<br>
+          جاهزة نذاكر سوا اليوم؟ ✨
+        </div>
+        <button class="btn-main" onclick="goToToday()">يلا نبدأ! 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TODAY -->
+  <div class="screen" id="s-today">
+    <div style="display:flex;align-items:center;justify-content:center;height:100%;padding:1.5rem;">
+      <div class="today-glass">
+        <svg class="today-kitty" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="100" cy="155" rx="55" ry="48" fill="#fff0f8" stroke="#ffb8d9" stroke-width="1.5"/>
+          <circle cx="100" cy="90" r="62" fill="white" stroke="#ffb8d9" stroke-width="1.5"/>
+          <polygon points="50,45 34,12 70,38" fill="white" stroke="#ffb8d9" stroke-width="1.5"/>
+          <polygon points="150,45 166,12 130,38" fill="white" stroke="#ffb8d9" stroke-width="1.5"/>
+          <polygon points="53,43 41,20 67,37" fill="#ffcce8"/>
+          <polygon points="147,43 159,20 133,37" fill="#ffcce8"/>
+          <ellipse cx="78" cy="90" rx="7" ry="7.5" fill="#2d1b33"/>
+          <ellipse cx="122" cy="90" rx="7" ry="7.5" fill="#2d1b33"/>
+          <circle cx="81" cy="87" r="2.5" fill="white"/>
+          <circle cx="125" cy="87" r="2.5" fill="white"/>
+          <ellipse cx="100" cy="105" rx="4.5" ry="3.5" fill="#ff85c8"/>
+          <line x1="58" y1="100" x2="90" y2="106" stroke="#e0b0c0" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="58" y1="110" x2="90" y2="110" stroke="#e0b0c0" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="110" y1="106" x2="142" y2="100" stroke="#e0b0c0" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="110" y1="110" x2="142" y2="110" stroke="#e0b0c0" stroke-width="1.5" stroke-linecap="round"/>
+          <polygon points="138,58 152,46 152,70" fill="#d63384"/>
+          <polygon points="166,58 152,46 152,70" fill="#d63384"/>
+          <ellipse cx="152" cy="58" rx="8" ry="8" fill="#ff4db8"/>
+          <path d="M52,160 Q100,135 148,160 L150,195 Q100,208 50,195 Z" fill="#ffd6ec"/>
+        </svg>
+        <div class="today-q">شنو حابة تسوين <span>اليوم</span>؟ 🌸</div>
+        <div class="opt-grid">
+          <div class="opt-card" onclick="goHome()"><span class="oi">📚</span>دراسة المواد</div>
+          <div class="opt-card" onclick="goToSection('exam')"><span class="oi">✏️</span>امتحانات</div>
+          <div class="opt-card" onclick="goToSection('progress')"><span class="oi">🏆</span>تقدمي</div>
+          <div class="opt-card" onclick="goToSection('daily')"><span class="oi">💌</span>رسالة اليوم</div>
+        </div>
+        <div style="margin-top:1rem;">
+          <div class="opt-card" style="width:100%;flex-direction:row;justify-content:center;gap:0.8rem;" onclick="goHome()"><span class="oi">🏠</span><span>الصفحة الرئيسية</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOME -->
+  <div class="screen" id="s-home">
+    <div class="home-header">
+      <svg class="home-avatar" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="100" cy="155" rx="55" ry="48" fill="#fff0f8" stroke="#ffb8d9" stroke-width="2"/>
+        <circle cx="100" cy="90" r="62" fill="white" stroke="#ffb8d9" stroke-width="2"/>
+        <polygon points="50,45 34,12 70,38" fill="white" stroke="#ffb8d9" stroke-width="2"/>
+        <polygon points="150,45 166,12 130,38" fill="white" stroke="#ffb8d9" stroke-width="2"/>
+        <polygon points="53,43 41,20 67,37" fill="#ffcce8"/>
+        <polygon points="147,43 159,20 133,37" fill="#ffcce8"/>
+        <ellipse cx="78" cy="90" rx="7" ry="7.5" fill="#2d1b33"/>
+        <ellipse cx="122" cy="90" rx="7" ry="7.5" fill="#2d1b33"/>
+        <circle cx="81" cy="87" r="2.5" fill="white"/>
+        <circle cx="125" cy="87" r="2.5" fill="white"/>
+        <ellipse cx="100" cy="105" rx="4.5" ry="3.5" fill="#ff85c8"/>
+        <line x1="58" y1="100" x2="90" y2="106" stroke="#e0b0c0" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="110" y1="106" x2="142" y2="100" stroke="#e0b0c0" stroke-width="1.5" stroke-linecap="round"/>
+        <polygon points="138,58 152,46 152,70" fill="#d63384"/>
+        <polygon points="166,58 152,46 152,70" fill="#d63384"/>
+        <ellipse cx="152" cy="58" rx="8" ry="8" fill="#ff4db8"/>
+        <path d="M52,160 Q100,135 148,160 L150,195 Q100,208 50,195 Z" fill="#ffd6ec"/>
+      </svg>
+      <div class="home-greeting">
+        <div class="hg-name">أهلاً جنات! 🌸</div>
+        <div class="hg-sub" id="home-date"></div>
+      </div>
+      <div class="home-points" id="home-points">⭐ 0</div>
+      <div class="exam-sched-icon" onclick="openSchedModal()" title="جدول الامتحانات">📅</div>
+    </div>
+    <div class="home-scroll">
+      <div class="section-label">الأقسام الرئيسية</div>
+      <div class="feat-row">
+        <div class="feat-card c1" onclick="goToSection('subjects')"><div class="fc-icon">📚</div><div class="fc-name">دراسة المواد</div><div class="fc-desc">روابط وملازم</div></div>
+        <div class="feat-card c2" onclick="goToSection('exam')"><div class="fc-icon">✏️</div><div class="fc-name">الامتحانات</div><div class="fc-desc">أسئلة وزارية AI</div></div>
+      </div>
+      <div class="feat-row">
+        <div class="feat-card c3" onclick="goToSection('bank')"><div class="fc-icon">📖</div><div class="fc-name">بنك الأسئلة</div><div class="fc-desc">أسئلة سابقة</div></div>
+        <div class="feat-card c4" onclick="goToSection('errors')"><div class="fc-icon">🔴</div><div class="fc-name">بنك الأخطاء</div><div class="fc-desc" id="errors-count-badge">لا أخطاء 🎉</div></div>
+      </div>
+      <div class="section-label">شخصي</div>
+      <div class="feat-row">
+        <div class="feat-card c5" onclick="goToSection('notes')"><div class="fc-icon">📝</div><div class="fc-name">ملاحظاتي</div><div class="fc-desc">دفتر شخصي</div></div>
+        <div class="feat-card c6" onclick="goToSection('progress')"><div class="fc-icon">🏆</div><div class="fc-name">تقدمي</div><div class="fc-desc">نتائج ونقاط</div></div>
+      </div>
+      <div class="feat-card c7 wide" onclick="goToSection('daily')">
+        <div class="fc-icon">💌</div>
+        <div class="fc-text"><div class="fc-name">رسالة اليوم من هيلو كيتي</div><div class="fc-desc">تحفيز يومي خصيصاً لجنات ✨</div></div>
+        <div style="font-size:1.2rem;color:var(--p4);transform:scaleX(-1);">←</div>
+      </div>
+      <div class="feat-card wide" style="background:linear-gradient(135deg,#fce7f3,#ede9fe);border:1.5px solid rgba(233,30,140,0.18);" onclick="goToSection('chat')">
+        <div class="fc-icon">🐱</div>
+        <div class="fc-text"><div class="fc-name" style="background:linear-gradient(135deg,var(--p1),var(--lav));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">تكلمي مع هيلو كيتي</div><div class="fc-desc">اسأليها أي سؤال دراسي أو شخصي 💗</div></div>
+        <div style="font-size:1.2rem;color:var(--p4);transform:scaleX(-1);">←</div>
+      </div>
+      <div style="height:1rem;"></div>
+    </div>
+  </div>
+
+  <!-- SUBJECTS -->
+  <div class="screen inner-screen" id="s-subjects">
+    <div class="topbar">
+      <button class="back-pill" onclick="back()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>رجوع</button>
+      <div class="topbar-title">📚 المواد الدراسية</div>
+      <div class="topbar-spacer"></div>
+    </div>
+    <div class="scroll-body"><div class="subj-list" id="subjects-list"></div></div>
+  </div>
+
+  <!-- SUBJECT DETAIL -->
+  <div class="screen inner-screen" id="s-subject-detail">
+    <div class="topbar">
+      <button class="back-pill" onclick="back()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>رجوع</button>
+      <div class="topbar-title" id="detail-title"></div>
+      <div class="topbar-spacer"></div>
+    </div>
+    <div class="scroll-body"><div class="detail-pad" id="detail-content"></div></div>
+  </div>
+
+  <!-- EXAM -->
+  <div class="screen inner-screen" id="s-exam">
+    <div class="topbar">
+      <button class="back-pill" onclick="back()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>رجوع</button>
+      <div class="topbar-title">✏️ الامتحانات</div>
+      <div class="topbar-spacer"></div>
+    </div>
+    <div class="scroll-body">
+      <div style="padding:0.5rem 1rem;">
+        <div style="background:var(--card);border-radius:var(--radius-sm);padding:1rem 1.2rem;margin-bottom:0.75rem;box-shadow:var(--shadow);font-size:0.9rem;font-weight:700;color:var(--mid);border-right:3px solid var(--p3);">
+          🌸 اختاري المادة والمستوى — هيلو كيتي تولد أسئلة وزارية بمستوى الثالث متوسط
+        </div>
+        <div style="margin-bottom:1rem;">
+          <div style="font-size:0.8rem;font-weight:800;color:var(--mid);margin-bottom:0.5rem;">مستوى الصعوبة:</div>
+          <div class="diff-selector">
+            <button class="diff-btn" onclick="setDiff('easy',this)">😊 سهل</button>
+            <button class="diff-btn active" onclick="setDiff('medium',this)">📚 متوسط</button>
+            <button class="diff-btn" onclick="setDiff('hard',this)">🔥 صعب</button>
+          </div>
+        </div>
+        <div class="exam-grid" id="exam-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="screen inner-screen" id="s-quiz">
+    <div class="topbar">
+      <button class="back-pill" onclick="back()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>رجوع</button>
+      <div class="topbar-title" id="quiz-title"></div>
+      <div class="topbar-spacer"></div>
+    </div>
+    <div class="scroll-body"><div class="quiz-pad" id="quiz-content"></div></div>
+  </div>
+
+  <!-- ERRORS -->
+  <div class="screen inner-screen" id="s-errors">
+    <div class="topbar">
+      <button class="back-pill" onclick="back()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>رجوع</button>
+      <div class="topbar-title">🔴 بنك الأخطاء</div>
+      <div class="topbar-spacer"></div>
+    </div>
+    <div class="scroll-body"><div class="bank-pad" id="errors-content"></div></div>
+  </div>
+
+  <!-- NOTES -->
+  <div class="screen inner-screen" id="s-notes">
+    <div class="topbar">
+      <button class="back-pill" onclick="back()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>رجوع</button>
+      <div class="topbar-title">📝 ملاحظاتي</div>
+      <div class="topbar-spacer"></div>
+    </div>
+    <div class="scroll-body">
+      <div class="notes-pad">
+        <div class="note-compose">
+          <textarea id="note-input" placeholder="اكتبي ملاحظتك هنا... 🌸" rows="4"></textarea>
+          <div class="note-actions">
+            <select class="note-tag-select" id="note-tag">
+              <option value="عام">📌 عام</option>
+              <option value="رياضيات">🔢 رياضيات</option>
+              <option value="أحياء">🌿 أحياء</option>
+              <option value="كيمياء">🧪 كيمياء</option>
+              <option value="فيزياء">⚡ فيزياء</option>
+              <option value="عربي">📖 عربي</option>
+              <option value="إنجليزي">🌐 إنجليزي</option>
+            </select>
+            <button class="note-save-btn" onclick="saveNote()">حفظ 💾</button>
+          </div>
+        </div>
+        <div id="notes-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="screen inner-screen" id="s-progress">
+    <div class="topbar">
+      <button class="back-pill" onclick="back()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>رجوع</button>
+      <div class="topbar-title">🏆 تقدمي</div>
+      <div class="topbar-spacer"></div>
+    </div>
+    <div class="scroll-body"><div class="prog-pad" id="progress-content"></div></div>
+  </div>
+
+  <!-- DAILY -->
+  <div class="screen inner-screen" id="s-daily">
+    <div class="topbar">
+      <button class="back-pill" onclick="back()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>رجوع</button>
+      <div class="topbar-title">💌 رسالة اليوم</div>
+      <div class="topbar-spacer"></div>
+    </div>
+    <div class="scroll-body"><div class="daily-pad" id="daily-content"></div></div>
+  </div>
+
+  <!-- QBANK -->
+  <div class="screen inner-screen" id="s-bank">
+    <div class="topbar">
+      <button class="back-pill" onclick="back()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>رجوع</button>
+      <div class="topbar-title">📖 بنك الأسئلة</div>
+      <div class="topbar-spacer"></div>
+    </div>
+    <div class="scroll-body"><div class="qbank-pad" id="bank-content"></div></div>
+  </div>
+
+  <!-- CHAT -->
+  <div class="screen inner-screen" id="s-chat">
+    <div class="topbar">
+      <button class="back-pill" onclick="back()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>رجوع</button>
+      <div class="topbar-title">🐱 هيلو كيتي</div>
+      <div class="topbar-spacer"></div>
+    </div>
+    <div class="chat-wrap">
+      <div class="chat-messages-area" id="chat-messages">
+        <div class="chat-row kitty-row">
+          <svg class="chat-avatar-sm" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg"><ellipse cx="100" cy="155" rx="55" ry="48" fill="#fff0f8" stroke="#ffb8d9" stroke-width="2"/><circle cx="100" cy="90" r="62" fill="white" stroke="#ffb8d9" stroke-width="2"/><polygon points="50,45 34,12 70,38" fill="white" stroke="#ffb8d9" stroke-width="2"/><polygon points="150,45 166,12 130,38" fill="white" stroke="#ffb8d9" stroke-width="2"/><polygon points="53,43 41,20 67,37" fill="#ffcce8"/><polygon points="147,43 159,20 133,37" fill="#ffcce8"/><ellipse cx="78" cy="90" rx="7" ry="7.5" fill="#2d1b33"/><ellipse cx="122" cy="90" rx="7" ry="7.5" fill="#2d1b33"/><circle cx="81" cy="87" r="2.5" fill="white"/><circle cx="125" cy="87" r="2.5" fill="white"/><ellipse cx="100" cy="105" rx="4.5" ry="3.5" fill="#ff85c8"/><line x1="58" y1="100" x2="90" y2="106" stroke="#e0b0c0" stroke-width="1.5" stroke-linecap="round"/><line x1="110" y1="106" x2="142" y2="100" stroke="#e0b0c0" stroke-width="1.5" stroke-linecap="round"/><polygon points="138,58 152,46 152,70" fill="#d63384"/><polygon points="166,58 152,46 152,70" fill="#d63384"/><ellipse cx="152" cy="58" rx="8" ry="8" fill="#ff4db8"/><path d="M52,160 Q100,135 148,160 L150,195 Q100,208 50,195 Z" fill="#ffd6ec"/></svg>
+          <div class="chat-welcome-msg">أهلاً جنات الحبيبة! 🌸<br>أنا هنا وياكِ، اسأليني أي سؤال دراسي أو أي شي تبين تعرفينه 💗</div>
+        </div>
+      </div>
+      <div class="chat-input-area">
+        <textarea id="chat-input" placeholder="اكتبي سؤالك هنا... 🌸" rows="1" onkeydown="chatKeydown(event)"></textarea>
+        <button class="chat-send-btn" onclick="sendChatMessage()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- EXAM SCHEDULE MODAL -->
+  <div class="sched-modal-overlay" id="sched-modal" onclick="if(event.target===this)closeSchedModal()">
+    <div class="sched-modal-box">
+      <div class="sched-drag-bar"></div>
+      <div class="sched-title">📅 جدول الامتحانات</div>
+      <div class="sched-subtitle">الدور الأول ٢٠٢٥–٢٠٢٦ | الساعة ٧ صباحاً 🌸</div>
+      <div class="countdown-hero" id="sched-countdown">
+        <div class="cd-label">⏳ الوقت المتبقي للامتحان القادم</div>
+        <div class="cd-exam-name" id="cd-exam-name">لا توجد امتحانات مسجلة</div>
+        <div class="cd-numbers" id="cd-numbers" style="display:none;">
+          <div class="cd-unit"><div class="cd-num" id="cd-days">0</div><div class="cd-lbl">يوم</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><div class="cd-num" id="cd-hours">0</div><div class="cd-lbl">ساعة</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><div class="cd-num" id="cd-mins">0</div><div class="cd-lbl">دقيقة</div></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-unit"><div class="cd-num" id="cd-secs">0</div><div class="cd-lbl">ثانية</div></div>
+        </div>
+        <div class="cd-today" id="cd-today-msg" style="display:none;"></div>
+      </div>
+      <div class="sched-add-form">
+        <div class="sched-form-title">➕ أضيفي امتحان جديد</div>
+        <input class="sched-input" id="sched-exam-name" placeholder="اسم المادة (مثال: الرياضيات 📐)" />
+        <div class="sched-row">
+          <input class="sched-input" id="sched-exam-date" type="date" style="margin-bottom:0;" />
+          <input class="sched-input" id="sched-exam-time" type="time" value="09:00" style="margin-bottom:0;" />
+        </div>
+        <button class="sched-add-btn" onclick="addExamToSchedule()">إضافة الامتحان 📅</button>
+      </div>
+      <div id="sched-list"></div>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="confirm-modal">
+    <div class="modal-box">
+      <div class="modal-icon" id="modal-icon">⚠️</div>
+      <div class="modal-title" id="modal-title">تأكيد</div>
+      <div class="modal-sub" id="modal-sub">هل أنتِ متأكدة؟</div>
+      <div class="modal-btns">
+        <button class="modal-cancel" onclick="closeModal()">إلغاء</button>
+        <button class="modal-confirm" id="modal-confirm-btn">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+</div>
+
+<script>
+const SUBJECTS = [
+  { id:'math',    name:'الرياضيات',        icon:'🔢', tag:'الثالث متوسط', teacher:'https://youtu.be/6egvBAbi4j0?si=Bi-1ozzc1BoiGtGU', resources:'https://iraqedu.net/ملازم-الثالث-المتوسط/رياضيات/' },
+  { id:'bio',     name:'الأحياء',          icon:'🌿', tag:'الثالث متوسط', teacher:'https://youtu.be/H1tTKEhtliM?si=pjWu5Ib6v1Cb0dLe', resources:'https://iraqedu.net/ملازم-الثالث-المتوسط/احياء/' },
+  { id:'chem',    name:'الكيمياء',         icon:'🧪', tag:'الثالث متوسط', teacher:'https://youtu.be/ao78YhjKDMA?si=SR-5nWxB8HsQNaOw', resources:'https://iraqedu.net/ملازم-الثالث-المتوسط/كيمياء/' },
+  { id:'phys',    name:'الفيزياء',         icon:'⚡', tag:'الثالث متوسط', teacher:'https://youtu.be/a0fW4YzUBX0?si=AJx4Z9c0qVrH72yo', resources:'https://iraqedu.net/ملازم-الثالث-المتوسط/فيزياء/' },
+  { id:'arabic',  name:'اللغة العربية',    icon:'📖', tag:'الثالث متوسط', teacher:'https://youtu.be/ckyWoIxC_FA?si=fPyjA-S69c9QpboT', resources:'https://iraqedu.net/ملازم-الثالث-المتوسط/عربي/' },
+  { id:'english', name:'اللغة الإنجليزية', icon:'🌐', tag:'الثالث متوسط', teacher:'https://youtu.be/45NEJcp-Hwg?si=wWdBocSfc27Ihsb3', resources:'https://iraqedu.net/ملازم-الثالث-المتوسط/انجليزي/' },
+];
+
+const MESSAGES = [
+  { msg:'جنات الحبيبة! كل يوم تذاكرين فيه هو خطوة لأحلامك 🌸 انتِ أقوى مما تتخيلين!', quote:'النجاح ليس نهاية الطريق، بل هو الشجاعة على الاستمرار.', author:'ونستون تشرشل' },
+  { msg:'يا قلبي جنات! الدراسة اليوم هي راحة الغد ✨ هيلو كيتي فخورة فيكِ!', quote:'لا تقولي لا أستطيع، قولي كيف أستطيع.', author:'كونفوشيوس' },
+  { msg:'جنات النجمة! كل سؤال تجاوبينه يأخذكِ أقرب لنجاحك 💗', quote:'العلم نور والجهل ظلام، استضيئي بنور العلم.', author:'مثل عربي' },
+  { msg:'حبيبتي جنات! المذاكرة تعب اليوم، والفرح يجي وقت النتيجة 🎀', quote:'من جد وجد، ومن زرع حصد.', author:'مثل عربي' },
+  { msg:'جنات! انتِ لا تذاكرين بس، انتِ تبنين مستقبلك بإيدك 🌟', quote:'الذكاء دون عمل خيال، والعمل دون ذكاء مضني.', author:'توماس إديسون' },
+  { msg:'يوم الجمعة جنات! استريحي بس لا تنسين المراجعة الخفيفة 🌺', quote:'الراحة ليست كسلاً، بل هي ضرورة لاستمرار العطاء.', author:'حكمة عالمية' },
+  { msg:'جنات! السبت بداية أسبوع جديد — ابدئيه بخطوات قوية 🔥', quote:'كل يوم فرصة جديدة لتكوني نسخة أحسن من أمس.', author:'هيلو كيتي 🐱' },
+];
+
+const BANK_QUESTIONS = {
+  math: [
+    { q:'ما هو ناتج جمع زوايا المثلث الداخلية؟', a:'١٨٠ درجة' },
+    { q:'ما هي قانون مساحة المثلث؟', a:'(القاعدة × الارتفاع) ÷ ٢' },
+    { q:'في المثلث القائم، ما هي نظرية فيثاغورس؟', a:'مجموع مربعي الضلعين = مربع الوتر (أ² + ب² = جـ²)' },
+    { q:'ما هي درجة المعادلة التربيعية؟', a:'الدرجة الثانية' },
+    { q:'ما هو قانون محيط الدائرة؟', a:'٢ × π × نصف القطر' },
+  ],
+  bio: [
+    { q:'ما هي المادة الأساسية التي يتكون منها الغذاء في التمثيل الضوئي؟', a:'الغلوكوز (سكر العنب)' },
+    { q:'ما هو الجهاز المسؤول عن الهضم في جسم الإنسان؟', a:'الجهاز الهضمي — يبدأ من الفم وينتهي بالشرج' },
+    { q:'ما وظيفة الكلى في جسم الإنسان؟', a:'تصفية الدم وإخراج الفضلات عبر البول' },
+    { q:'ما هي عملية التنفس الخلوي؟', a:'تحليل الغلوكوز بوجود الأكسجين لإنتاج الطاقة وثاني أكسيد الكربون والماء' },
+    { q:'ما هي وظيفة الجهاز العصبي في الإنسان؟', a:'استقبال المعلومات ومعالجتها وإصدار الاستجابات المناسبة' },
+    { q:'ما الفرق بين الشريان والوريد؟', a:'الشريان يحمل الدم من القلب للجسم، والوريد يحمل الدم من الجسم للقلب' },
+    { q:'ما هو تعريف الغذاء المتوازن؟', a:'هو الغذاء الذي يحتوي على كميات كافية من البروتينات والكربوهيدرات والدهون والفيتامينات والأملاح المعدنية والماء' },
+    { q:'ما هو الجهاز المناعي ووظيفته؟', a:'هو منظومة خلايا وأعضاء تحمي الجسم من الأمراض والميكروبات' },
+    { q:'ما هي أجزاء الجهاز التنفسي بالترتيب؟', a:'الأنف — الحنجرة — القصبة الهوائية — القصيبات — الرئتان' },
+    { q:'ما هي فيتامينات الذوبان في الدهون؟', a:'فيتامين أ، د، هـ، ك' },
+  ],
+  chem: [
+    { q:'ما هو الرمز الكيميائي للذهب؟', a:'Au' },
+    { q:'ما هي خواص المادة في الحالة الغازية؟', a:'لا شكل ثابت ولا حجم ثابت، تملأ الإناء الذي توضع فيه' },
+    { q:'ما هو قانون حفظ الكتلة؟', a:'مجموع كتلة المتفاعلات = مجموع كتلة النواتج' },
+    { q:'ما هو العدد الذري للكربون؟', a:'٦' },
+    { q:'ما هو مفهوم الرابطة الأيونية؟', a:'رابطة تتكون بين ذرتين بانتقال إلكترون من ذرة إلى أخرى' },
+  ],
+  phys: [
+    { q:'ما هي وحدة قياس شدة التيار الكهربائي؟', a:'الأمبير (A)' },
+    { q:'ما هو قانون نيوتن الأول في الحركة؟', a:'الجسم الساكن يبقى ساكناً والمتحرك يبقى متحركاً بنفس السرعة ما لم تؤثر عليه قوة خارجية' },
+    { q:'ما هي العلاقة بين الشغل والطاقة؟', a:'الشغل يساوي التغير في الطاقة الحركية' },
+    { q:'ما هي سرعة الضوء في الفراغ تقريباً؟', a:'٣ × ١٠٨ متر/ثانية' },
+    { q:'ما هو قانون الكثافة؟', a:'الكثافة = الكتلة ÷ الحجم' },
+  ],
+  arabic: [
+    { q:'ما هو الفاعل في الجملة: "نجح الطالب"؟', a:'الطالب — مرفوع وعلامة رفعه الضمة' },
+    { q:'ما هي أنواع الجملة العربية؟', a:'الجملة الاسمية والجملة الفعلية' },
+    { q:'ما إعراب كلمة "كتاباً" في: قرأتُ كتاباً؟', a:'مفعول به منصوب وعلامة نصبه الفتحة' },
+    { q:'ما هو المبتدأ في: "العلمُ نورٌ"؟', a:'العلم — مرفوع وعلامة رفعه الضمة' },
+    { q:'ما الفرق بين المعرفة والنكرة؟', a:'المعرفة تدل على شيء محدد معين، والنكرة تدل على شيء غير محدد' },
+  ],
+  english: [
+    { q:'What is the past tense of "go"?', a:'went' },
+    { q:'What is the plural of "child"?', a:'children' },
+    { q:'Complete: She ___ to school every day. (go)', a:'goes' },
+    { q:'What does "environment" mean in Arabic?', a:'البيئة' },
+    { q:'What is the opposite of "beautiful"?', a:'ugly' },
+  ],
+};
+
+const DAILY_TIPS = [
+  'ذاكري وانتِ مرتاحة ومبسوطة — المخ يحفظ أكثر عندما يكون في حالة جيدة 🧠',
+  'اكتبي ملاحظاتك بخطك، هذا يساعد على الحفظ أضعاف المرات 📝',
+  'خذي استراحة ٥ دقائق كل ٢٥ دقيقة دراسة — تقنية بومودورو ⏰',
+  'راجعي المادة قبل النوم، المخ يرتب المعلومات وانتِ نايمة 💤',
+  'فكي الأسئلة الصعبة إلى أجزاء صغيرة، كل جزء أسهل من المجموع 🧩',
+  'اشربي ماء كافي وانتِ تذاكرين — الدماغ بحاجة للترطيب 💧',
+  'درسي المادة الصعبة أول ما تبدأين — طاقتك أعلى في البداية 🔥',
+];
+
+
+// ===== OFFLINE QUESTIONS BANK =====
+const OFFLINE_QUESTIONS = {
+  math: {
+    easy: [
+      { q:'ما هو ناتج ٥ × ٧؟', options:['٣٥','٤٥','٢٥','٤٠'], answer:0 },
+      { q:'ما هي قيمة π تقريباً؟', options:['٣.١٤','٢.٧١','٣.٤١','٢.١٤'], answer:0 },
+      { q:'ما هو محيط المربع الذي طول ضلعه ٥ سم؟', options:['٢٠ سم','١٥ سم','٢٥ سم','١٠ سم'], answer:0 },
+      { q:'ما هو ناتج ١٢²؟', options:['١٤٤','١٢٤','١٣٤','١٥٤'], answer:0 },
+      { q:'ما مساحة مستطيل طوله ٨ وعرضه ٥؟', options:['٤٠','٢٦','١٣','٤٥'], answer:0 },
+      { q:'كم زاوية في المثلث؟', options:['٣','٤','٢','٦'], answer:0 },
+    ],
+    medium: [
+      { q:'في المثلث القائم الزاوية، إذا كان الضلعان ٣ و٤، فما الوتر؟', options:['٥','٦','٧','٤.٥'], answer:0 },
+      { q:'ما هو حل المعادلة: ٢س + ٦ = ١٤؟', options:['٤','٣','٥','٦'], answer:0 },
+      { q:'ما هو مساحة الدائرة نصف قطرها ٧؟ (π≈٢٢/٧)', options:['١٥٤','١٤٤','١٦٤','١٣٤'], answer:0 },
+      { q:'ما هو ناتج: (٣+٢)² - ٣²؟', options:['١٦','١٤','١٢','١٨'], answer:0 },
+      { q:'ما هي الكسر التبسيط لـ ١٢/١٨؟', options:['٢/٣','٣/٤','١/٢','٤/٦'], answer:0 },
+      { q:'إذا كان الخصم ٢٠٪ على سعر ٢٥٠٠٠ دينار، ما المبلغ بعد الخصم؟', options:['٢٠٠٠٠','١٨٠٠٠','٢٢٠٠٠','١٥٠٠٠'], answer:0 },
+    ],
+    hard: [
+      { q:'ما هي جذور المعادلة: س² - ٥س + ٦ = ٠؟', options:['٢ و٣','١ و٦','٢ و٤','٣ و٤'], answer:0 },
+      { q:'ما هو مجموع زوايا المضلع السداسي المنتظم؟', options:['٧٢٠°','٥٤٠°','٨٠٠°','٦٠٠°'], answer:0 },
+      { q:'إذا كان مجموع عددين ٢٤ وناتج ضربهما ١٤٣، ما هما؟', options:['١١ و١٣','١٢ و١٢','١٠ و١٤','٩ و١٥'], answer:0 },
+      { q:'في متتالية حسابية: ٢، ٥، ٨، ١١... ما هو الحد العاشر؟', options:['٢٩','٢٧','٣١','٢٥'], answer:0 },
+      { q:'ما هي قيمة: √(٢٥ × ١٦)؟', options:['٢٠','٢٥','١٦','٤٠'], answer:0 },
+      { q:'حل: ٣س - ٢ص = ٧ ، س + ص = ٤؟', options:['س=٣، ص=١','س=٢، ص=٢','س=٤، ص=٠','س=١، ص=٣'], answer:0 },
+    ]
+  },
+  bio: {
+    easy: [
+      { q:'ما هي أجزاء الخلية النباتية الرئيسية؟', options:['النواة والجدار الخلوي والبلاستيدات','النواة فقط','الجدار فقط','النواة والغشاء فقط'], answer:0 },
+      { q:'ما هو الجهاز المسؤول عن هضم الطعام؟', options:['الجهاز الهضمي','الجهاز التنفسي','الجهاز العصبي','الجهاز الدوري'], answer:0 },
+      { q:'من أين يحصل النبات على طاقته؟', options:['من ضوء الشمس عبر التمثيل الضوئي','من التربة فقط','من الماء فقط','من الهواء فقط'], answer:0 },
+      { q:'ما وظيفة القلب في جسم الإنسان؟', options:['ضخ الدم في الجسم','هضم الطعام','التنفس','تصفية الدم'], answer:0 },
+      { q:'ما هي الوحدة البنائية للجسم؟', options:['الخلية','النسيج','العضو','الجهاز'], answer:0 },
+      { q:'ما هو عدد أسنان الإنسان البالغ؟', options:['٣٢','٢٨','٢٤','٣٦'], answer:0 },
+    ],
+    medium: [
+      { q:'ما الفرق بين الشريان والوريد؟', options:['الشريان يحمل الدم من القلب، الوريد يحمل الدم للقلب','لا فرق','الشريان أكبر فقط','الوريد أحمر اللون'], answer:0 },
+      { q:'ما هي وظيفة الكلى في جسم الإنسان؟', options:['تصفية الدم وإخراج الفضلات','ضخ الدم','التنفس','هضم الطعام'], answer:0 },
+      { q:'ما هو الغذاء المتوازن؟', options:['يحتوي على بروتينات وكربوهيدرات ودهون وفيتامينات وأملاح وماء','بروتينات فقط','كربوهيدرات ودهون فقط','فيتامينات فقط'], answer:0 },
+      { q:'ما هي أجزاء الجهاز التنفسي بالترتيب الصحيح؟', options:['أنف — حنجرة — قصبة هوائية — رئتان','فم — معدة — رئتان','أنف — رئتان مباشرة','حنجرة — أنف — رئتان'], answer:0 },
+      { q:'ما هي وظيفة كريات الدم البيضاء؟', options:['مقاومة الأمراض والميكروبات','نقل الأكسجين','التجلط','نقل الغذاء'], answer:0 },
+      { q:'ما هو الجهاز العصبي المركزي؟', options:['المخ والحبل الشوكي','الجهاز الهضمي','العيون والأذنان','الأعصاب الطرفية'], answer:0 },
+    ],
+    hard: [
+      { q:'ما هي فيتامينات الذوبان في الدهون؟', options:['أ، د، هـ، ك','ب، ج فقط','أ، ب، ج','د، هـ فقط'], answer:0 },
+      { q:'ما هي مراحل عملية الهضم بالترتيب؟', options:['هضم ميكانيكي ثم كيميائي ثم امتصاص ثم إخراج','امتصاص ثم هضم','هضم كيميائي فقط','امتصاص مباشر'], answer:0 },
+      { q:'ما هي العلاقة بين التنفس والتمثيل الضوئي؟', options:['متعاكسان: التنفس يستهلك أكسجين، التمثيل ينتجه','متماثلان','لا علاقة بينهما','كلاهما ينتج أكسجين'], answer:0 },
+      { q:'ما هو دور الجهاز المناعي؟', options:['حماية الجسم من الأمراض والميكروبات','هضم الطعام','ضخ الدم','التنفس'], answer:0 },
+      { q:'ما هي الغدد الصماء ووظيفتها؟', options:['غدد تفرز هرمونات مباشرة في الدم','غدد هضمية','غدد تنفسية','غدد عرقية'], answer:0 },
+      { q:'ما هو الفرق بين المناعة الطبيعية والمكتسبة؟', options:['الطبيعية موروثة، المكتسبة تتطور بعد التعرض للمرض أو التطعيم','لا فرق','المكتسبة أضعف دائماً','الطبيعية فقط للحيوانات'], answer:0 },
+    ]
+  },
+  chem: {
+    easy: [
+      { q:'ما هو الرمز الكيميائي للماء؟', options:['H₂O','CO₂','NaCl','O₂'], answer:0 },
+      { q:'ما هو الرمز الكيميائي للذهب؟', options:['Au','Ag','Fe','Cu'], answer:0 },
+      { q:'ما حالات المادة الثلاث؟', options:['صلبة وسائلة وغازية','صلبة وسائلة فقط','صلبة وغازية فقط','سائلة وغازية فقط'], answer:0 },
+      { q:'ما هو الرمز الكيميائي للأكسجين؟', options:['O','Ox','On','Og'], answer:0 },
+      { q:'ما هو الرمز الكيميائي للكربون؟', options:['C','Ca','Co','Cr'], answer:0 },
+      { q:'ما هي خاصية السوائل المميزة؟', options:['حجم ثابت وشكل متغير','حجم وشكل ثابتان','حجم وشكل متغيران','لا حجم ولا شكل'], answer:0 },
+    ],
+    medium: [
+      { q:'ما هو العدد الذري للكربون؟', options:['٦','٨','١٢','٤'], answer:0 },
+      { q:'ما هو قانون حفظ الكتلة؟', options:['كتلة المتفاعلات = كتلة النواتج','كتلة النواتج أكبر دائماً','الكتلة تختفي في التفاعل','لا علاقة بين المتفاعلات والنواتج'], answer:0 },
+      { q:'ما هو مفهوم الرابطة الأيونية؟', options:['انتقال إلكترون من ذرة لأخرى','اشتراك إلكترونات','جذب بين جزيئات','تبادل بروتونات'], answer:0 },
+      { q:'ما هي خواص المادة في الحالة الغازية؟', options:['لا شكل ولا حجم ثابت، تملأ الإناء','شكل وحجم ثابت','شكل متغير وحجم ثابت','شكل ثابت وحجم متغير'], answer:0 },
+      { q:'ما هو الجدول الدوري؟', options:['تنظيم العناصر الكيميائية حسب عددها الذري','قائمة المركبات','جدول للتجارب','ترتيب الجزيئات'], answer:0 },
+      { q:'ما هو الفرق بين التفاعل الكيميائي والتغيير الفيزيائي؟', options:['التفاعل الكيميائي ينتج مادة جديدة، الفيزيائي لا','لا فرق','الفيزيائي ينتج مادة جديدة','كلاهما ينتج مواد جديدة'], answer:0 },
+    ],
+    hard: [
+      { q:'ما هو الرقم الهيدروجيني (pH) للماء النقي؟', options:['٧','١٤','٠','٣.٥'], answer:0 },
+      { q:'ما هي المعادلة الكيميائية الموزونة لاحتراق الميثان؟', options:['CH₄ + 2O₂ → CO₂ + 2H₂O','CH₄ + O₂ → CO₂ + H₂O','2CH₄ + O₂ → CO₂ + 2H₂O','CH₄ + 3O₂ → CO₂ + 2H₂O'], answer:0 },
+      { q:'ما هي الرابطة التساهمية؟', options:['اشتراك إلكترونات بين ذرتين','انتقال إلكترون','جذب أيوني','تبادل بروتونات'], answer:0 },
+      { q:'ما هو التحليل الكهربائي؟', options:['تحليل مركب بالتيار الكهربائي','تركيب مركب بالحرارة','ذوبان مادة في الماء','تبخر سائل'], answer:0 },
+      { q:'ما هي خصائص الحمض؟', options:['pH < 7، يحمر عباد الشمس، يتفاعل مع الفلزات','pH > 7 ويزرق عباد الشمس','pH = 7','لا خصائص مميزة'], answer:0 },
+      { q:'ما هو قانون أفوجادرو؟', options:['أحجام متساوية من الغازات تحت نفس الضغط والحرارة تحتوي عدداً متساوياً من الجزيئات','الغازات تملأ الأوعية','الغازات متساوية الكثافة','ضغط الغاز ثابت'], answer:0 },
+    ]
+  },
+  phys: {
+    easy: [
+      { q:'ما هي وحدة قياس القوة؟', options:['نيوتن','جول','واط','أمبير'], answer:0 },
+      { q:'ما هي وحدة قياس شدة التيار الكهربائي؟', options:['أمبير','فولت','أوم','واط'], answer:0 },
+      { q:'ما هي سرعة الضوء في الفراغ تقريباً؟', options:['٣×١٠⁸ م/ث','٣×١٠⁶ م/ث','٣×١٠¹⁰ م/ث','٣×١٠⁴ م/ث'], answer:0 },
+      { q:'ما هو قانون الكثافة؟', options:['الكثافة = الكتلة ÷ الحجم','الكثافة = الحجم ÷ الكتلة','الكثافة = الكتلة × الحجم','الكثافة = الكتلة + الحجم'], answer:0 },
+      { q:'ما هو تعريف الشغل في الفيزياء؟', options:['حاصل ضرب القوة في الإزاحة','القوة مقسوم الإزاحة','القوة جمع الإزاحة','القوة مقسوم الزمن'], answer:0 },
+      { q:'ما هي وحدة قياس الطاقة؟', options:['جول','نيوتن','واط','أمبير'], answer:0 },
+    ],
+    medium: [
+      { q:'ما هو قانون نيوتن الأول؟', options:['الجسم الساكن يبقى ساكناً والمتحرك يبقى متحركاً ما لم تؤثر قوة خارجية','القوة = الكتلة × التسارع','الفعل يساوي رد الفعل','الجاذبية تسحب الأجسام'], answer:0 },
+      { q:'ما هي العلاقة بين الشغل والطاقة؟', options:['الشغل = التغير في الطاقة الحركية','الشغل = الطاقة × الزمن','الطاقة = الشغل ÷ الزمن','لا علاقة'], answer:0 },
+      { q:'ما هو قانون أوم؟', options:['الجهد = التيار × المقاومة (V=IR)','التيار = الجهد × المقاومة','المقاومة = التيار × الجهد','التيار = المقاومة ÷ الجهد'], answer:0 },
+      { q:'ما هي الطاقة الكامنة؟', options:['طاقة مخزنة بسبب موضع الجسم أو حالته','طاقة الحركة','طاقة الحرارة','طاقة الصوت'], answer:0 },
+      { q:'ما هو تعريف الضغط؟', options:['القوة المؤثرة على وحدة المساحة','القوة × المساحة','القوة ÷ الحجم','الكتلة ÷ المساحة'], answer:0 },
+      { q:'ما هي وحدة المقاومة الكهربائية؟', options:['أوم (Ω)','أمبير','فولت','واط'], answer:0 },
+    ],
+    hard: [
+      { q:'قانون نيوتن الثاني: ق = ك × ع، إذا كانت الكتلة ٥ كغ والتسارع ٤ م/ث²، ما القوة؟', options:['٢٠ نيوتن','٩ نيوتن','١ نيوتن','٢٥ نيوتن'], answer:0 },
+      { q:'ما هو قانون حفظ الطاقة؟', options:['الطاقة لا تُخلق ولا تُفنى بل تتحول من شكل لآخر','الطاقة تتلاشى مع الزمن','الطاقة تُخلق من العدم','الطاقة دائماً تزداد'], answer:0 },
+      { q:'ما هو الفرق بين الدائرة التسلسلية والتوازية؟', options:['التسلسلية: مقاومات متتالية، التوازية: مقاومات متفرعة','لا فرق','التوازية أقل كفاءة دائماً','التسلسلية أكثر أماناً دائماً'], answer:0 },
+      { q:'ما هي القوة الكهرومغناطيسية؟', options:['تجمع بين القوى الكهربائية والمغناطيسية','قوة مغناطيسية فقط','قوة كهربائية فقط','قوة ميكانيكية'], answer:0 },
+      { q:'إذا كان جسم كتلته ١٠ كغم ارتفاعه ٥ م، ما طاقته الكامنة؟ (g=10)', options:['٥٠٠ جول','٥٠ جول','١٥٠ جول','٢٥٠ جول'], answer:0 },
+      { q:'ما هو التردد في الأمواج؟', options:['عدد الذبذبات في الثانية الواحدة','سرعة الموجة','طول الموجة','سعة الموجة'], answer:0 },
+    ]
+  },
+  arabic: {
+    easy: [
+      { q:'ما هو الفاعل في: "نجح الطالب"؟', options:['الطالب','نجح','لا فاعل','نجح الطالب'], answer:0 },
+      { q:'ما هي أنواع الجملة العربية؟', options:['اسمية وفعلية','اسمية فقط','فعلية فقط','ثلاثة أنواع'], answer:0 },
+      { q:'ما علامة رفع الاسم المفرد؟', options:['الضمة','الفتحة','الكسرة','السكون'], answer:0 },
+      { q:'ما هو المبتدأ في: "العلمُ نورٌ"؟', options:['العلم','نور','لا مبتدأ','العلم نور'], answer:0 },
+      { q:'ما المقصود بالاسم النكرة؟', options:['اسم يدل على شيء غير محدد','اسم محدد','اسم علم','اسم مذكر'], answer:0 },
+      { q:'ما جمع كلمة "كتاب"؟', options:['كتب','كتابات','أكتاب','كتابون'], answer:0 },
+    ],
+    medium: [
+      { q:'ما إعراب "كتاباً" في: قرأتُ كتاباً؟', options:['مفعول به منصوب بالفتحة','فاعل مرفوع','مبتدأ','خبر'], answer:0 },
+      { q:'ما الفرق بين المعرفة والنكرة؟', options:['المعرفة محددة، النكرة غير محددة','المعرفة للمذكر، النكرة للمؤنث','لا فرق','المعرفة جمع، النكرة مفرد'], answer:0 },
+      { q:'ما هو الضمير المنفصل في: "أنا أذاكر"؟', options:['أنا','أذاكر','لا ضمير','أنا أذاكر'], answer:0 },
+      { q:'ما هي علامات الجزم للفعل المضارع؟', options:['السكون وحذف حرف العلة وحذف النون','الفتحة والكسرة','الضمة والفتحة','لا علامات'], answer:0 },
+      { q:'ما هو الحال وظيفته؟', options:['اسم يبين هيئة صاحبه عند وقوع الفعل','يبين الزمن','يبين المكان','يبين السبب'], answer:0 },
+      { q:'ما هي أدوات الاستفهام؟', options:['من، ما، متى، أين، كيف، لماذا، هل، أ','من وما فقط','متى وأين فقط','كيف فقط'], answer:0 },
+    ],
+    hard: [
+      { q:'ما إعراب كلمة "سريعاً" في: جاء الطالبُ سريعاً؟', options:['حال منصوب بالفتحة','مفعول به','فاعل','صفة'], answer:0 },
+      { q:'ما هو المفعول المطلق؟', options:['مصدر يؤكد معنى الفعل أو يبين نوعه أو عدده','مفعول به عادي','مفعول لأجله','مفعول معه'], answer:0 },
+      { q:'ما هي أنواع الخبر في الجملة الاسمية؟', options:['مفرد وجملة وشبه جملة','مفرد فقط','جملة فقط','لا أنواع'], answer:0 },
+      { q:'ما هو المفعول لأجله؟', options:['مصدر يبين السبب','مفعول به','حال','تمييز'], answer:0 },
+      { q:'ما هي أدوات النصب للفعل المضارع؟', options:['أن، لن، كي، حتى، لام التعليل','أن فقط','لن فقط','لن وأن فقط'], answer:0 },
+      { q:'ما هو التمييز وظيفته؟', options:['اسم نكرة يرفع الإبهام عن اسم أو نسبة قبله','يبين الهيئة','يبين الزمن','يبين المكان'], answer:0 },
+    ]
+  },
+  english: {
+    easy: [
+      { q:'What is the past tense of "go"?', options:['went','goed','gone','go'], answer:0 },
+      { q:'What is the plural of "child"?', options:['children','childs','childes','child'], answer:0 },
+      { q:'What does "beautiful" mean in Arabic?', options:['جميل/جميلة','قبيح','صغير','كبير'], answer:0 },
+      { q:'Complete: She ___ to school every day. (go)', options:['goes','go','going','went'], answer:0 },
+      { q:'What is the opposite of "hot"?', options:['cold','warm','cool','chilly'], answer:0 },
+      { q:'What is the plural of "book"?', options:['books','bookes','book','bookies'], answer:0 },
+    ],
+    medium: [
+      { q:'What does "environment" mean in Arabic?', options:['البيئة','الطقس','الطبيعة','الأرض'], answer:0 },
+      { q:'Complete: They ___ playing football now. (be)', options:['are','is','am','were'], answer:0 },
+      { q:'What is the past tense of "buy"?', options:['bought','buyed','buys','buying'], answer:0 },
+      { q:'What does "achievement" mean in Arabic?', options:['إنجاز','فشل','محاولة','بداية'], answer:0 },
+      { q:'Which is correct: "I ___ my homework yesterday"', options:['did','do','does','doing'], answer:0 },
+      { q:'What does "responsibility" mean in Arabic?', options:['مسؤولية','حرية','سعادة','قوة'], answer:0 },
+    ],
+    hard: [
+      { q:'What is the correct form: "If I ___ you, I would study harder"?', options:['were','am','is','be'], answer:0 },
+      { q:'Which sentence uses the Present Perfect tense correctly?', options:['I have finished my homework','I finished my homework','I finish my homework','I had finished my homework'], answer:0 },
+      { q:'What does "perseverance" mean in Arabic?', options:['المثابرة والمواظبة','الكسل','الخوف','التردد'], answer:0 },
+      { q:'Choose the correct passive form of: "She writes a letter"', options:['A letter is written by her','A letter was written by her','A letter has been written','A letter writes itself'], answer:0 },
+      { q:'What is a "simile" in literature?', options:['Comparison using "like" or "as"','A type of poem','A story character','A grammar rule'], answer:0 },
+      { q:'Complete: The students ___ studied very hard before the exam. (already)', options:['had already','have already','will already','are already'], answer:0 },
+    ]
+  }
+};
+
+// EXAM SCHEDULE
+// Pre-populate with real exam schedule if empty
+const DEFAULT_EXAMS = [
+  { id:1, name:'📖 التربية الإسلامية واللغة العربية', date:'2026-05-16', time:'07:00', dt: new Date('2026-05-16T07:00:00').getTime() },
+  { id:2, name:'🌐 اللغة الإنجليزية',                date:'2026-05-19', time:'07:00', dt: new Date('2026-05-19T07:00:00').getTime() },
+  { id:3, name:'🔢 الرياضيات',                       date:'2026-05-21', time:'07:00', dt: new Date('2026-05-21T07:00:00').getTime() },
+  { id:4, name:'🗺️ الاجتماعيات',                    date:'2026-05-23', time:'07:00', dt: new Date('2026-05-23T07:00:00').getTime() },
+  { id:5, name:'🏥 الإنسان وصحته',                   date:'2026-05-25', time:'07:00', dt: new Date('2026-05-25T07:00:00').getTime() },
+  { id:6, name:'🧪 الكيمياء',                        date:'2026-06-01', time:'07:00', dt: new Date('2026-06-01T07:00:00').getTime() },
+  { id:7, name:'⚡ الفيزياء',                         date:'2026-06-03', time:'07:00', dt: new Date('2026-06-03T07:00:00').getTime() },
+];
+let EXAM_SCHEDULE = JSON.parse(localStorage.getItem('jt_exams') || 'null');
+if (!EXAM_SCHEDULE) { EXAM_SCHEDULE = DEFAULT_EXAMS.map(e=>({...e})); saveExams(); }
+function saveExams() { localStorage.setItem('jt_exams', JSON.stringify(EXAM_SCHEDULE)); }
+
+// STATE
+let currentQuiz = { subject: null, questions: [], current: 0, score: 0, answers: [] };
+let currentDifficulty = 'medium';
+let state = {
+  points: parseInt(localStorage.getItem('jt_points') || '0'),
+  notes: JSON.parse(localStorage.getItem('jt_notes') || '[]'),
+  errors: JSON.parse(localStorage.getItem('jt_errors') || '[]'),
+  history: JSON.parse(localStorage.getItem('jt_history') || '[]'),
+};
+function save() {
+  localStorage.setItem('jt_points', state.points);
+  localStorage.setItem('jt_notes', JSON.stringify(state.notes));
+  localStorage.setItem('jt_errors', JSON.stringify(state.errors));
+  localStorage.setItem('jt_history', JSON.stringify(state.history));
+}
+
+// MODAL
+function showConfirm(icon, title, sub, onConfirm) {
+  document.getElementById('modal-icon').textContent = icon;
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-sub').textContent = sub;
+  document.getElementById('modal-confirm-btn').onclick = function() { closeModal(); if(onConfirm) onConfirm(); };
+  document.getElementById('confirm-modal').classList.add('show');
+}
+function closeModal() { document.getElementById('confirm-modal').classList.remove('show'); }
+
+// NAVIGATION
+let currentScreen = 's-welcome';
+let navHistory = [];
+
+function _move(id, x, opacity, animated) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.style.transition = animated ? 'transform 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.4s cubic-bezier(0.4,0,0.2,1)' : 'none';
+  el.style.transform = `translateX(${x})`;
+  el.style.opacity = opacity;
+  el.style.pointerEvents = (x === '0%') ? 'all' : 'none';
+}
+
+function showScreen(id) {
+  if (!id || currentScreen === id) return;
+  const prev = currentScreen;
+  navHistory.push(prev);
+  currentScreen = id;
+  _move(id, '100%', '0', false);
+  document.getElementById(id).getBoundingClientRect();
+  _move(prev, '-100%', '0', true);
+  _move(id, '0%', '1', true);
+}
+
+function back() {
+  if (navHistory.length === 0) { goHome(); return; }
+  const to = navHistory.pop();
+  const prev = currentScreen;
+  currentScreen = to;
+  _move(to, '-100%', '0', false);
+  document.getElementById(to).getBoundingClientRect();
+  _move(prev, '100%', '0', true);
+  _move(to, '0%', '1', true);
+}
+
+function goToToday() { showScreen('s-today'); }
+
+function goHome() {
+  updateHome();
+  const prev = currentScreen;
+  if (prev === 's-home') return;
+  navHistory = [];
+  currentScreen = 's-home';
+  _move('s-home', '-100%', '0', false);
+  document.getElementById('s-home').getBoundingClientRect();
+  _move(prev, '100%', '0', true);
+  _move('s-home', '0%', '1', true);
+}
+
+function goToSection(sec) {
+  switch(sec) {
+    case 'subjects': renderSubjects(); showScreen('s-subjects'); break;
+    case 'exam':     renderExam();     showScreen('s-exam'); break;
+    case 'errors':   renderErrors();   showScreen('s-errors'); break;
+    case 'notes':    renderNotes();    showScreen('s-notes'); break;
+    case 'progress': renderProgress(); showScreen('s-progress'); break;
+    case 'daily':    renderDaily();    showScreen('s-daily'); break;
+    case 'bank':     renderBank();     showScreen('s-bank'); break;
+    case 'chat':     initChat();       showScreen('s-chat'); break;
+  }
+}
+
+function updateHome() {
+  document.getElementById('home-points').textContent = `⭐ ${state.points}`;
+  const errCount = state.errors.length;
+  document.getElementById('errors-count-badge').textContent = errCount > 0 ? `${errCount} خطأ محفوظ` : 'لا أخطاء 🎉';
+  const days = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  const now = new Date();
+  document.getElementById('home-date').textContent = `${days[now.getDay()]} — ${now.toLocaleDateString('ar-IQ')}`;
+}
+
+function renderSubjects() {
+  document.getElementById('subjects-list').innerHTML = SUBJECTS.map(s => `
+    <div class="subj-row" onclick="openSubject('${s.id}')">
+      <span class="subj-icon">${s.icon}</span>
+      <div class="subj-info"><div class="subj-name">${s.name}</div><div class="subj-tag">${s.tag}</div></div>
+      <span class="subj-arrow">←</span>
+    </div>`).join('');
+}
+
+function openSubject(id) {
+  const s = SUBJECTS.find(x => x.id === id);
+  document.getElementById('detail-title').textContent = `${s.icon} ${s.name}`;
+  document.getElementById('detail-content').innerHTML = `
+    <div class="detail-hero" style="margin-top:0.5rem;">
+      <div class="dh-icon">${s.icon}</div>
+      <div class="dh-name">${s.name} — الثالث متوسط</div>
+    </div>
+    <a href="${s.teacher}" target="_blank" class="link-card youtube">
+      <span class="lc-icon">▶️</span>
+      <div class="lc-text"><div class="lc-title">شرح المدرس</div><div class="lc-sub">قناة يوتيوب — ${s.name}</div></div>
+      <span class="lc-arr">←</span>
+    </a>
+    <a href="${s.resources}" target="_blank" class="link-card site">
+      <span class="lc-icon">📚</span>
+      <div class="lc-text"><div class="lc-title">الملازم والملخصات</div><div class="lc-sub">كتب وملازم الثالث متوسط</div></div>
+      <span class="lc-arr">←</span>
+    </a>
+    <div style="background:var(--card);border-radius:var(--radius-sm);padding:1rem 1.2rem;box-shadow:var(--shadow);text-align:center;margin-top:0.3rem;">
+      <div style="font-size:0.85rem;font-weight:700;color:var(--mid);">🌸 نصيحة هيلو كيتي</div>
+      <div style="font-size:0.9rem;font-weight:600;color:var(--dark);margin-top:0.4rem;line-height:1.6;">${getTip(id)}</div>
+    </div>`;
+  showScreen('s-subject-detail');
+}
+
+function getTip(id) {
+  const tips = { math:'حلي الأسئلة بالتسلسل خطوة خطوة، الرياضيات تعشق النظام 🔢', bio:'ارسمي المخططات والخرائط الذهنية، الأحياء مادة مرئية 🌿', chem:'احفظي الجدول الدوري بالأغاني والإيقاعات، ما راح تنسيه 🧪', phys:'اقرئي القانون وافهميه أولاً قبل ما تحفظيه، الفيزياء منطق ⚡', arabic:'اقرئي النصوص بصوت عالٍ، هذا يساعد على فهم الإعراب 📖', english:'احفظي ١٠ كلمات إنجليزية يومياً وستري الفرق بأسبوع 🌐' };
+  return tips[id] || 'ذاكري بانتظام وستحصلين على نتائج رائعة! 🌸';
+}
+
+function setDiff(level, btn) {
+  currentDifficulty = level;
+  document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function renderExam() {
+  document.getElementById('exam-grid').innerHTML = SUBJECTS.map(s => `
+    <div class="exam-card" onclick="startQuiz('${s.id}')">
+      <span class="ec-icon">${s.icon}</span><span class="ec-name">${s.name}</span>
+    </div>`).join('');
+}
+
+const DIFF_LABELS = { easy:'سهل', medium:'متوسط', hard:'صعب وزاري' };
+
+async function startQuiz(subjId) {
+  const subj = SUBJECTS.find(s => s.id === subjId);
+  currentQuiz = { subject: subj, questions: [], current: 0, score: 0, answers: [] };
+  document.getElementById('quiz-title').textContent = subj.icon + ' ' + subj.name;
+  showScreen('s-quiz');
+
+  // Use offline questions with a brief animation delay
+  const offlineQs = OFFLINE_QUESTIONS[subjId] && OFFLINE_QUESTIONS[subjId][currentDifficulty];
+  if (offlineQs && offlineQs.length > 0) {
+    document.getElementById('quiz-content').innerHTML =
+      '<div class="loading-state"><span class="loading-kitty-anim">🐱</span><div class="loading-text">هيلو كيتي تجهز الأسئلة ✨</div><div class="dots-loader"><span></span><span></span><span></span></div></div>';
+    setTimeout(() => {
+      const shuffled = [...offlineQs].sort(() => Math.random() - 0.5);
+      currentQuiz.questions = shuffled.slice(0, 6);
+      renderQuestion();
+      tryLoadAIQuestions(subj, subjId);
+    }, 900);
+  } else {
+    // Show loading only if no offline questions
+    document.getElementById('quiz-content').innerHTML =
+      '<div class="loading-state"><span class="loading-kitty-anim">🐱</span><div class="loading-text">ثواني وتجي الأسئلة ✨</div><div class="dots-loader"><span></span><span></span><span></span></div></div>';
+    await tryLoadAIQuestions(subj, subjId, true);
+  }
+}
+
+async function tryLoadAIQuestions(subj, subjId, showResult) {
+  const diffMap = { easy:'اجعل الأسئلة سهلة ومباشرة للثالث متوسط', medium:'اجعل الأسئلة بمستوى الامتحانات الوزارية للثالث متوسط', hard:'اجعل الأسئلة صعبة وتحليلية بمستوى عالٍ للثالث متوسط' };
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({
+        model: 'claude-haiku-4-5-20251001',
+        max_tokens: 800,
+        system: 'أنت مولد أسئلة للمنهج العراقي الثالث متوسط. ' + diffMap[currentDifficulty] + '. أجب بـ JSON فقط، بدون أي كلام أو backticks: {"questions":[{"q":"السؤال","options":["خيار١","خيار٢","خيار٣","خيار٤"],"answer":0}]}. answer هو index الصواب (0-3). 6 أسئلة فقط.',
+        messages: [{ role:'user', content:'6 أسئلة ' + DIFF_LABELS[currentDifficulty] + ' لمادة ' + subj.name + ' الثالث متوسط عراقي' }]
+      })
+    });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const data = await response.json();
+    const text = data.content.map(function(b){ return b.text || ''; }).join('').trim();
+    const jsonStart = text.indexOf('{');
+    const jsonEnd = text.lastIndexOf('}');
+    const parsed = JSON.parse(text.slice(jsonStart, jsonEnd + 1));
+    if (parsed.questions && parsed.questions.length > 0 && showResult) {
+      currentQuiz.questions = parsed.questions;
+      renderQuestion();
+    }
+  } catch(e) {
+    if (showResult) {
+      // Fallback to offline if AI fails
+      const offlineQs = OFFLINE_QUESTIONS[subjId] && OFFLINE_QUESTIONS[subjId][currentDifficulty];
+      if (offlineQs && offlineQs.length > 0) {
+        currentQuiz.questions = [...offlineQs].sort(() => Math.random() - 0.5).slice(0, 6);
+        renderQuestion();
+      } else {
+        document.getElementById('quiz-content').innerHTML =
+          '<div style="padding:2rem;text-align:center;"><div style="font-size:2rem;margin-bottom:0.5rem;">😞</div><div style="font-size:1rem;font-weight:700;color:var(--mid);">خطأ في تحميل الأسئلة</div><button class="btn-retry" style="margin-top:1rem;" onclick="back()">رجوع</button></div>';
+      }
+    }
+  }
+}
+
+function renderQuestion() {
+  const q = currentQuiz.questions[currentQuiz.current];
+  const total = currentQuiz.questions.length;
+  const idx = currentQuiz.current;
+  const dots = currentQuiz.questions.map((_,i) => {
+    let cls = 'pdot';
+    if(i < idx) cls += currentQuiz.answers[i]?.isCorrect ? ' done' : ' wrong-dot';
+    if(i === idx) cls += ' current';
+    return `<div class="${cls}"></div>`;
+  }).join('');
+  const qEl = document.getElementById('quiz-content');
+  qEl.style.opacity = '0';
+  qEl.style.transform = 'translateY(12px)';
+  qEl.innerHTML = `
+    <div class="quiz-info-bar">
+      <span class="qi-subj">${currentQuiz.subject.icon} ${currentQuiz.subject.name}</span>
+      <div class="progress-dots">${dots}</div>
+      <span>${idx+1}/${total}</span>
+    </div>
+    <div class="q-card">
+      <div class="q-num">السؤال ${idx+1} من ${total} — ${DIFF_LABELS[currentDifficulty]}</div>
+      <div class="q-text">${q.q}</div>
+    </div>
+    <div class="answers-stack" id="answers-stack">
+      ${q.options.map((opt,i) => `
+        <button class="ans-btn" onclick="selectAnswer(${i})" id="ans-${i}">
+          <span class="ab-letter">${['أ','ب','ج','د'][i]}</span>
+          <span>${opt.replace(/^[أبجد]\.\s*/,'')}</span>
+        </button>`).join('')}
+    </div>
+    <button class="next-btn" id="next-btn" onclick="nextQuestion()">
+      ${idx+1 < total ? 'السؤال التالي ←' : '🏆 عرض النتيجة'}
+    </button>`;
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      qEl.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+      qEl.style.opacity = '1';
+      qEl.style.transform = 'translateY(0)';
+    }, 50);
+  });
+}
+
+function selectAnswer(chosen) {
+  const q = currentQuiz.questions[currentQuiz.current];
+  const correct = q.answer;
+  const isCorrect = chosen === correct;
+  const btns = document.querySelectorAll('.ans-btn');
+  btns.forEach(b => b.disabled = true);
+  btns[chosen].classList.add(isCorrect ? 'sel-correct' : 'sel-wrong');
+  if(!isCorrect) btns[correct].classList.add('show-correct');
+  currentQuiz.answers[currentQuiz.current] = { chosen, correct, isCorrect, question: q };
+  if(isCorrect) { currentQuiz.score++; state.points += 10; showToast('إجابة صحيحة! +10 نقاط ⭐'); }
+  else { addError(q, chosen, correct); showToast('إجابة خاطئة — تم حفظها في بنك الأخطاء 🔴'); }
+  document.getElementById('next-btn').classList.add('show');
+}
+
+function nextQuestion() {
+  currentQuiz.current++;
+  if(currentQuiz.current < currentQuiz.questions.length) renderQuestion();
+  else showResult();
+}
+
+function addError(q, chosen, correct) {
+  const subj = currentQuiz.subject;
+  const already = state.errors.findIndex(e => e.question === q.q);
+  if(already >= 0) { state.errors[already].times++; state.errors[already].date = new Date().toLocaleDateString('ar-IQ'); }
+  else {
+    state.errors.unshift({ id: Date.now(), subject: subj.name, subjIcon: subj.icon, subjId: subj.id,
+      question: q.q, options: q.options, myAnswer: q.options[chosen], correctAnswer: q.options[correct],
+      correctIndex: correct, times: 1, date: new Date().toLocaleDateString('ar-IQ') });
+  }
+  save();
+}
+
+function showResult() {
+  const score = currentQuiz.score, total = currentQuiz.questions.length;
+  const pct = Math.round((score/total)*100);
+  let emoji, msg;
+  if(pct===100){emoji='🏆';msg='ممتاز! جنات تستاهل النجمة الذهبية! وزارية كاملة! 🌟';}
+  else if(pct>=80){emoji='🎉';msg='رائعة يا جنات! نتيجة ممتازة، هيلو كيتي فخورة فيكِ! 💗';}
+  else if(pct>=60){emoji='😊';msg='نتيجة جيدة جنات! مع مزيد من المراجعة راح تصيرين أحسن! 🌸';}
+  else if(pct>=40){emoji='💪';msg='لا تيأسي يا جنات! راجعي المادة وحاولي مرة ثانية! ✨';}
+  else{emoji='🤗';msg='جنات يلزمك مراجعة أكثر، هيلو كيتي وياكِ! 💕';}
+  state.history.unshift({ subject:`${currentQuiz.subject.icon} ${currentQuiz.subject.name}`, score:`${score}/${total}`, pct, diff:DIFF_LABELS[currentDifficulty], date:new Date().toLocaleDateString('ar-IQ') });
+  save();
+  document.getElementById('quiz-content').innerHTML = `
+    <div class="result-glass">
+      <span class="res-emoji">${emoji}</span>
+      <div class="res-score">${score}/${total}</div>
+      <div class="res-of">${pct}% — ${currentQuiz.subject.name} (${DIFF_LABELS[currentDifficulty]})</div>
+      <div class="res-msg">${msg}</div>
+      <div class="res-btns">
+        <button class="btn-retry" onclick="startQuiz('${currentQuiz.subject.id}')">إعادة الامتحان 🔄</button>
+        <button class="btn-outline" onclick="goToSection('errors')">بنك الأخطاء 🔴</button>
+        <button class="btn-outline" onclick="back()">اختاري مادة ثانية</button>
+      </div>
+    </div>`;
+}
+
+function renderErrors() {
+  const el = document.getElementById('errors-content');
+  if(state.errors.length === 0) {
+    el.innerHTML = `<div class="bank-empty"><div class="be-icon">🎉</div><p>ما عندكِ أخطاء محفوظة!<br>هيلو كيتي فخورة فيكِ جنات 🌸</p></div>`;
+    return;
+  }
+  const subjects = ['الكل', ...new Set(state.errors.map(e => e.subject))];
+  function renderList(filter) {
+    const filtered = filter === 'الكل' ? state.errors : state.errors.filter(e => e.subject === filter);
+    return filtered.map(e => `
+      <div class="err-card">
+        <div class="ec-meta"><span class="ec-subj-badge">${e.subjIcon} ${e.subject}</span><span class="ec-times">${e.times>1?'⚠️ '+e.times+'x':''}</span></div>
+        <div class="err-q">❓ ${e.question}</div>
+        <div class="err-answers">
+          <div class="err-my-ans">❌ إجابتكِ: ${e.myAnswer.replace(/^[أبجد]\.\s*/,'')}</div>
+          <div class="err-correct-ans">✅ الصحيح: ${e.correctAnswer.replace(/^[أبجد]\.\s*/,'')}</div>
+        </div>
+        <div class="err-date">📅 ${e.date}</div>
+        <div style="display:flex;gap:0.5rem;margin-top:0.6rem;">
+          <button class="err-retry-btn" onclick="retryError('${e.id}')">🔄 تمرن عليه</button>
+          <button class="err-retry-btn" style="border-color:#ef4444;color:#ef4444;" onclick="deleteErrorConfirm('${e.id}')">🗑️ حذف</button>
+        </div>
+      </div>`).join('') || `<div style="text-align:center;padding:2rem;color:var(--mid);font-weight:700;">لا أخطاء في هذه المادة 🎉</div>`;
+  }
+  el.innerHTML = `
+    <div style="margin-bottom:0.8rem;font-size:0.88rem;font-weight:700;color:var(--mid);">🔴 ${state.errors.length} خطأ محفوظ — راجعيها وتذكريها!</div>
+    <div class="bank-filters" id="err-filters">
+      ${subjects.map(s=>`<button class="bf-chip ${s==='الكل'?'active':''}" onclick="filterErrors('${s}',this)">${s}</button>`).join('')}
+    </div>
+    <div id="err-list">${renderList('الكل')}</div>
+    <button class="btn-outline" style="width:100%;margin-top:0.5rem;" onclick="clearAllErrorsConfirm()">🗑️ مسح كل الأخطاء</button>`;
+  window.filterErrors = function(f,btn) {
+    document.querySelectorAll('.bf-chip').forEach(c=>c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('err-list').innerHTML = renderList(f);
+  };
+}
+
+window.retryError = function(id) {
+  const err = state.errors.find(e => String(e.id) === id);
+  if(!err) return;
+  currentQuiz = {
+    subject: SUBJECTS.find(s=>s.name===err.subject)||{name:err.subject,icon:err.subjIcon||'📌',id:'retry'},
+    questions:[{q:err.question,options:err.options||[err.correctAnswer,err.myAnswer,'خيار آخر أ','خيار آخر ب'],answer:err.options?err.correctIndex:0}],
+    current:0, score:0, answers:[], isRetry:true
+  };
+  document.getElementById('quiz-title').textContent = '🔄 مراجعة خطأ';
+  renderQuestion();
+  showScreen('s-quiz');
+};
+
+window.deleteErrorConfirm = function(id) {
+  showConfirm('🗑️','حذف الخطأ','هل تريدين حذف هذا الخطأ من البنك؟',()=>{
+    state.errors = state.errors.filter(e=>String(e.id)!==id);
+    save(); renderErrors(); showToast('تم حذف الخطأ ✅');
+  });
+};
+
+window.clearAllErrorsConfirm = function() {
+  showConfirm('⚠️','مسح كل الأخطاء','هل أنتِ متأكدة؟ راح تنمحي كل الأخطاء المحفوظة!',()=>{
+    state.errors=[]; save(); renderErrors(); showToast('تم مسح كل الأخطاء 🗑️');
+  });
+};
+
+function saveNote() {
+  const text = document.getElementById('note-input').value.trim();
+  const tag = document.getElementById('note-tag').value;
+  if(!text){showToast('اكتبي ملاحظة أولاً 🌸');return;}
+  state.notes.unshift({id:Date.now(),text,tag,date:new Date().toLocaleDateString('ar-IQ')});
+  save(); document.getElementById('note-input').value=''; renderNotesList(); showToast('تم حفظ الملاحظة! 💾');
+}
+function renderNotesList() {
+  const el = document.getElementById('notes-list');
+  if(state.notes.length===0){el.innerHTML='<div style="text-align:center;padding:1.5rem;color:var(--mid);font-weight:700;">لا توجد ملاحظات بعد 📝</div>';return;}
+  el.innerHTML = state.notes.map(n=>`
+    <div class="note-item">
+      <div class="ni-tag">${n.tag}</div>
+      <button class="note-del" onclick="deleteNote(${n.id})">🗑️</button>
+      <div class="ni-text">${n.text}</div>
+      <div class="ni-date">📅 ${n.date}</div>
+    </div>`).join('');
+}
+function renderNotes(){renderNotesList();}
+function deleteNote(id){state.notes=state.notes.filter(n=>n.id!==id);save();renderNotesList();showToast('تم حذف الملاحظة 🗑️');}
+window.deleteNote=deleteNote;
+
+function renderProgress() {
+  const total=state.history.length;
+  const totalCorrect=state.history.reduce((a,h)=>a+parseInt(h.score.split('/')[0]),0);
+  const totalQ=state.history.reduce((a,h)=>a+parseInt(h.score.split('/')[1]),0);
+  const avgPct=totalQ>0?Math.round((totalCorrect/totalQ)*100):0;
+  const subjStats={};
+  state.history.forEach(h=>{if(!subjStats[h.subject])subjStats[h.subject]={total:0,correct:0};subjStats[h.subject].correct+=parseInt(h.score.split('/')[0]);subjStats[h.subject].total+=parseInt(h.score.split('/')[1]);});
+  const perfHTML=Object.entries(subjStats).map(([name,s])=>{const pct=Math.round((s.correct/s.total)*100);return`<div class="perf-row"><div class="pr-top"><span class="pr-name">${name}</span><span class="pr-pct">${pct}%</span></div><div class="perf-bar"><div class="perf-fill" style="width:${pct}%"></div></div></div>`;}).join('')||'<div style="color:var(--mid);font-size:0.9rem;font-weight:700;text-align:center;">ما في امتحانات بعد 🌸</div>';
+  const histHTML=state.history.slice(0,10).map(h=>{const cls=h.pct>=80?'good':h.pct>=60?'mid':'low';return`<div class="hist-item"><div class="hi-left"><span class="hi-subj">${h.subject}</span><span class="hi-date">${h.date}${h.diff?' — '+h.diff:''}</span></div><span class="hi-score ${cls}">${h.score}</span></div>`;}).join('')||'<div style="color:var(--mid);font-size:0.9rem;font-weight:700;text-align:center;">ما في سجل بعد 🌸</div>';
+  document.getElementById('progress-content').innerHTML=`
+    <div class="stat-grid" style="margin-top:0.5rem;">
+      <div class="stat-card"><div class="sc-val">${state.points}</div><div class="sc-label">⭐ مجموع النقاط</div></div>
+      <div class="stat-card"><div class="sc-val">${total}</div><div class="sc-label">✏️ امتحان أنجزتِ</div></div>
+      <div class="stat-card"><div class="sc-val">${avgPct}%</div><div class="sc-label">📊 متوسط النتائج</div></div>
+      <div class="stat-card"><div class="sc-val">${state.errors.length}</div><div class="sc-label">🔴 أخطاء محفوظة</div></div>
+    </div>
+    <div class="perf-card"><h4>🏆 النتائج بكل مادة</h4>${perfHTML}</div>
+    <div class="hist-card"><h4>📅 سجل الامتحانات الأخيرة</h4>${histHTML}</div>
+    ${total>0?`<button class="btn-outline" style="width:100%;margin-top:0.3rem;" onclick="clearHistoryConfirm()">🗑️ مسح السجل</button>`:''}`;
+  window.clearHistoryConfirm=function(){showConfirm('⚠️','مسح السجل والنقاط','هل أنتِ متأكدة؟ راح تنمحي كل سجل الامتحانات والنقاط!',()=>{state.history=[];state.points=0;save();renderProgress();showToast('تم مسح السجل 🗑️');});};
+}
+
+function renderDaily() {
+  const day=new Date().getDay(), msgData=MESSAGES[day], tip=DAILY_TIPS[day];
+  const days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  document.getElementById('daily-content').innerHTML=`
+    <div class="daily-hero" style="margin-top:0.5rem;">
+      <span class="daily-kitty-anim">🐱</span>
+      <div class="daily-msg"><div class="daily-name">جنات الحبيبة 🌸</div><div style="margin-top:0.5rem;">${msgData.msg}</div></div>
+    </div>
+    <div class="quote-card"><div class="qc-icon">💡</div><div class="qc-text">"${msgData.quote}"</div><div class="qc-author">— ${msgData.author}</div></div>
+    <div class="tip-card"><div class="tc-title">💜 نصيحة الدراسة ليوم ${days[day]}</div><div class="tc-text">${tip}</div></div>
+    <div style="background:var(--card);border-radius:var(--radius-sm);padding:1rem 1.2rem;box-shadow:var(--shadow);text-align:center;margin-top:0.75rem;">
+      <div style="font-size:0.85rem;font-weight:700;color:var(--mid);">🌸 رسالة هيلو كيتي الخاصة</div>
+      <div style="font-size:0.95rem;font-weight:700;color:var(--dark);margin-top:0.5rem;line-height:1.7;">أنا دائماً وياكِ يا جنات! كل خطوة صغيرة تسوينها اليوم هي حجر أساس لمستقبلك الجميل 💗 استمري وما تستسلمي، لأن جنات تستاهل كل النجاح! 🌟</div>
+    </div>`;
+}
+
+function renderBank() {
+  const el=document.getElementById('bank-content');
+  const subjects=Object.keys(BANK_QUESTIONS);
+  function renderBankList(subjId) {
+    const questions=BANK_QUESTIONS[subjId], subj=SUBJECTS.find(s=>s.id===subjId);
+    return questions.map((item,i)=>`
+      <div class="qb-item">
+        <div class="qb-num">سؤال ${i+1} — ${subj?.name}</div>
+        <div class="qb-text">❓ ${item.q}</div>
+        <button class="qb-reveal" onclick="var ans=this.nextElementSibling;ans.style.display='block';this.style.display='none';">عرض الجواب 👁️</button>
+        <div class="qb-answer">✅ ${item.a}</div>
+      </div>`).join('');
+  }
+  el.innerHTML=`
+    <div style="margin-bottom:0.8rem;font-size:0.88rem;font-weight:700;color:var(--mid);">📖 أسئلة من المنهج العراقي — الثالث متوسط</div>
+    <div class="bank-filters" id="bank-filters">
+      ${subjects.map((id,i)=>{const s=SUBJECTS.find(s=>s.id===id);return`<button class="bf-chip ${i===0?'active':''}" onclick="filterBank('${id}',this)">${s?.icon} ${s?.name}</button>`;}).join('')}
+    </div>
+    <div id="bank-list">${renderBankList(subjects[0])}</div>`;
+  window.filterBank=function(id,btn){document.querySelectorAll('#bank-filters .bf-chip').forEach(c=>c.classList.remove('active'));btn.classList.add('active');document.getElementById('bank-list').innerHTML=renderBankList(id);};
+}
+
+function showToast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+// ===== CHAT =====
+let chatHistory = [];
+
+function initChat() {
+  chatHistory = [];
+}
+
+function chatKeydown(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendChatMessage();
+  }
+}
+
+function appendChatMessage(role, text) {
+  const area = document.getElementById('chat-messages');
+  const isKitty = role === 'kitty';
+  const avatarSVG = `<svg class="chat-avatar-sm" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg"><ellipse cx="100" cy="155" rx="55" ry="48" fill="#fff0f8" stroke="#ffb8d9" stroke-width="2"/><circle cx="100" cy="90" r="62" fill="white" stroke="#ffb8d9" stroke-width="2"/><polygon points="50,45 34,12 70,38" fill="white" stroke="#ffb8d9" stroke-width="2"/><polygon points="150,45 166,12 130,38" fill="white" stroke="#ffb8d9" stroke-width="2"/><polygon points="53,43 41,20 67,37" fill="#ffcce8"/><polygon points="147,43 159,20 133,37" fill="#ffcce8"/><ellipse cx="78" cy="90" rx="7" ry="7.5" fill="#2d1b33"/><ellipse cx="122" cy="90" rx="7" ry="7.5" fill="#2d1b33"/><circle cx="81" cy="87" r="2.5" fill="white"/><circle cx="125" cy="87" r="2.5" fill="white"/><ellipse cx="100" cy="105" rx="4.5" ry="3.5" fill="#ff85c8"/><line x1="58" y1="100" x2="90" y2="106" stroke="#e0b0c0" stroke-width="1.5" stroke-linecap="round"/><line x1="110" y1="106" x2="142" y2="100" stroke="#e0b0c0" stroke-width="1.5" stroke-linecap="round"/><polygon points="138,58 152,46 152,70" fill="#d63384"/><polygon points="166,58 152,46 152,70" fill="#d63384"/><ellipse cx="152" cy="58" rx="8" ry="8" fill="#ff4db8"/><path d="M52,160 Q100,135 148,160 L150,195 Q100,208 50,195 Z" fill="#ffd6ec"/></svg>`;
+  const div = document.createElement('div');
+  div.className = `chat-row ${isKitty ? 'kitty-row' : 'user-row'}`;
+  div.innerHTML = isKitty
+    ? `${avatarSVG}<div class="chat-bubble kitty-bubble-msg">${text.replace(/\n/g,'<br>')}</div>`
+    : `<div class="chat-bubble user-bubble-msg">${text.replace(/\n/g,'<br>')}</div>`;
+  area.appendChild(div);
+  area.scrollTop = area.scrollHeight;
+  return div;
+}
+
+function showTyping() {
+  const area = document.getElementById('chat-messages');
+  const avatarSVG = `<svg class="chat-avatar-sm" viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg"><ellipse cx="100" cy="155" rx="55" ry="48" fill="#fff0f8" stroke="#ffb8d9" stroke-width="2"/><circle cx="100" cy="90" r="62" fill="white" stroke="#ffb8d9" stroke-width="2"/><polygon points="50,45 34,12 70,38" fill="white" stroke="#ffb8d9" stroke-width="2"/><polygon points="150,45 166,12 130,38" fill="white" stroke="#ffb8d9" stroke-width="2"/><polygon points="53,43 41,20 67,37" fill="#ffcce8"/><polygon points="147,43 159,20 133,37" fill="#ffcce8"/><ellipse cx="78" cy="90" rx="7" ry="7.5" fill="#2d1b33"/><ellipse cx="122" cy="90" rx="7" ry="7.5" fill="#2d1b33"/><circle cx="81" cy="87" r="2.5" fill="white"/><circle cx="125" cy="87" r="2.5" fill="white"/><ellipse cx="100" cy="105" rx="4.5" ry="3.5" fill="#ff85c8"/><line x1="58" y1="100" x2="90" y2="106" stroke="#e0b0c0" stroke-width="1.5" stroke-linecap="round"/><line x1="110" y1="106" x2="142" y2="100" stroke="#e0b0c0" stroke-width="1.5" stroke-linecap="round"/><polygon points="138,58 152,46 152,70" fill="#d63384"/><polygon points="166,58 152,46 152,70" fill="#d63384"/><ellipse cx="152" cy="58" rx="8" ry="8" fill="#ff4db8"/><path d="M52,160 Q100,135 148,160 L150,195 Q100,208 50,195 Z" fill="#ffd6ec"/></svg>`;
+  const div = document.createElement('div');
+  div.className = 'chat-row kitty-row';
+  div.id = 'chat-typing-indicator';
+  div.innerHTML = `${avatarSVG}<div class="chat-bubble kitty-bubble-msg chat-typing"><span></span><span></span><span></span></div>`;
+  area.appendChild(div);
+  area.scrollTop = area.scrollHeight;
+}
+
+function hideTyping() {
+  const el = document.getElementById('chat-typing-indicator');
+  if (el) el.remove();
+}
+
+async function sendChatMessage() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+
+  input.value = '';
+  input.style.height = 'auto';
+
+  appendChatMessage('user', text);
+  chatHistory.push({ role: 'user', content: text });
+
+  const sendBtn = document.querySelector('.chat-send-btn');
+  sendBtn.disabled = true;
+  input.disabled = true;
+
+  showTyping();
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-haiku-4-5-20251001',
+        max_tokens: 1000,
+        system: 'أنتِ هيلو كيتي، المساعدة الدراسية الشخصية لجنات — طالبة في الثالث متوسط بالمنهج العراقي. شخصيتك: حنونة، مشجعة، ذكية، وتحبين جنات كثيراً. تكلمي بالعربية العراقية الدارجة بأسلوب دافئ ومحبب. ساعدي جنات في دراستها (رياضيات، أحياء، كيمياء، فيزياء، عربي، إنجليزي) وفي أي سؤال تطرحه. استخدمي إيموجي بشكل طبيعي. الردود تكون واضحة ومفيدة وليست طويلة جداً.',
+        messages: chatHistory
+      })
+    });
+
+    if (!response.ok) {
+      const errData = await response.json().catch(() => ({}));
+      const errMsg = (errData.error && errData.error.message) ? errData.error.message : 'HTTP ' + response.status;
+      throw new Error(errMsg);
+    }
+
+    const data = await response.json();
+    const reply = data.content.map(function(b){ return b.text || ''; }).join('').trim();
+    if (!reply) throw new Error('empty');
+
+    hideTyping();
+    appendChatMessage('kitty', reply);
+    chatHistory.push({ role: 'assistant', content: reply });
+
+  } catch (e) {
+    hideTyping();
+    const lowerText = text.toLowerCase();
+    let fallback = '';
+    if (lowerText.includes('مرحبا') || lowerText.includes('هلو') || lowerText.includes('السلام') || lowerText.includes('هاي')) {
+      fallback = 'أهلاً وسهلاً بجنات الحبيبة! 🎀 أنا هيلو كيتي وأحبك كثيراً! للأسف الاتصال بالإنترنت مو شغال هسه، بس أنا موجودة وياكِ في الأقسام الثانية! ✨';
+    } else {
+      fallback = 'جنات حبيبتي! 💗 في مشكلة بالاتصال. افتحي الملف من Chrome وتأكدي من الإنترنت، أو استخدمي بنك الأسئلة والامتحانات 🌸';
+    }
+    appendChatMessage('kitty', fallback);
+    chatHistory.push({ role: 'assistant', content: fallback });
+  } finally {
+    sendBtn.disabled = false;
+    input.disabled = false;
+    input.focus();
+  }
+}
+
+
+// ===== EXAM SCHEDULE FUNCTIONS =====
+const SUBJECT_COLORS = {
+  'الرياضيات':'#e91e8c', 'الأحياء':'#10b981', 'الكيمياء':'#3b82f6',
+  'الفيزياء':'#f59e0b', 'اللغة العربية':'#8b5cf6', 'اللغة الإنجليزية':'#ec4899'
+};
+let countdownInterval = null;
+
+function openSchedModal() {
+  renderSchedList();
+  startCountdown();
+  document.getElementById('sched-modal').classList.add('show');
+}
+
+function closeSchedModal() {
+  document.getElementById('sched-modal').classList.remove('show');
+  if (countdownInterval) { clearInterval(countdownInterval); countdownInterval = null; }
+}
+
+function addExamToSchedule() {
+  const name = document.getElementById('sched-exam-name').value.trim();
+  const date = document.getElementById('sched-exam-date').value;
+  const time = document.getElementById('sched-exam-time').value || '09:00';
+  if (!name || !date) { showToast('أدخلي اسم المادة والتاريخ 🌸'); return; }
+  const dt = new Date(date + 'T' + time);
+  if (dt < new Date()) { showToast('التاريخ في الماضي! اختاري تاريخ مستقبلي 📅'); return; }
+  EXAM_SCHEDULE.push({ id: Date.now(), name, date, time, dt: dt.getTime() });
+  EXAM_SCHEDULE.sort((a,b) => a.dt - b.dt);
+  saveExams();
+  document.getElementById('sched-exam-name').value = '';
+  document.getElementById('sched-exam-date').value = '';
+  renderSchedList();
+  startCountdown();
+  showToast('تم إضافة الامتحان! 📅 هيلو كيتي راح تعدلكِ 🌸');
+}
+
+function deleteExam(id) {
+  EXAM_SCHEDULE = EXAM_SCHEDULE.filter(e => e.id !== id);
+  saveExams();
+  renderSchedList();
+  startCountdown();
+}
+window.deleteExam = deleteExam;
+
+function getDiffText(diffDays, isPast) {
+  if (isPast) return { text: 'انتهى ✅', cls: '' };
+  if (diffDays === 0) return { text: 'اليوم! 🔥', cls: 'today' };
+  if (diffDays === 1) return { text: 'غداً 😰', cls: 'soon' };
+  if (diffDays <= 3) return { text: diffDays + ' أيام ⚠️', cls: 'soon' };
+  if (diffDays <= 7) return { text: diffDays + ' أيام 📚', cls: 'medium' };
+  return { text: diffDays + ' يوم', cls: 'far' };
+}
+
+function renderSchedList() {
+  const el = document.getElementById('sched-list');
+  const now = new Date();
+  if (EXAM_SCHEDULE.length === 0) {
+    el.innerHTML = '<div class="sched-empty">لا توجد امتحانات مسجلة بعد 🌸<br>أضيفي أول امتحان فوق!</div>';
+    return;
+  }
+  const sorted = [...EXAM_SCHEDULE].sort((a,b) => a.dt - b.dt);
+  const EMOJIS = {'التربية الإسلامية':'📖','العربية':'📝','الإنجليزية':'🌐','الرياضيات':'🔢','الاجتماعيات':'🗺️','الإنسان':'🏥','الكيمياء':'🧪','الفيزياء':'⚡'};
+  const COLORS_MAP = {
+    'التربية':'#8b5cf6','العربية':'#ec4899','الإنجليزية':'#3b82f6',
+    'الرياضيات':'#e91e8c','الاجتماعيات':'#f59e0b','الإنسان':'#10b981',
+    'الكيمياء':'#06b6d4','الفيزياء':'#f59e0b'
+  };
+  const html = sorted.map((e, idx) => {
+    const dt = new Date(e.dt);
+    const isPast = dt < now;
+    const diffMs = dt - now;
+    const diffDays = Math.ceil(diffMs / 86400000);
+    const { text: cdText, cls: cdClass } = getDiffText(diffDays, isPast);
+    const colorKey = Object.keys(COLORS_MAP).find(k => e.name.includes(k));
+    const clr = colorKey ? COLORS_MAP[colorKey] : '#d63384';
+    const days = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+    const dayName = days[dt.getDay()];
+    const dateStr = dt.getDate() + '/' + (dt.getMonth()+1) + '/' + dt.getFullYear();
+    return `<div class="exam-item ${isPast?'past':''}" style="animation: fadeSlideIn 0.3s ease ${idx*0.06}s both;">
+      <div class="ei-color" style="background:${clr};min-height:52px;border-radius:3px;"></div>
+      <div class="ei-info">
+        <div class="ei-name">${e.name}</div>
+        <div class="ei-date">📅 ${dayName} ${dateStr} — 🕐 ٧:٠٠ ص</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.3rem;">
+        <span class="ei-countdown ${cdClass}">${cdText}</span>
+        ${!isPast ? '' : ''}
+      </div>
+      <button class="ei-del" onclick="deleteExam(${e.id})" title="حذف">🗑️</button>
+    </div>`;
+  }).join('');
+  el.innerHTML = '<div style="margin-bottom:0.5rem;font-size:0.78rem;font-weight:800;color:var(--mid);">📋 جميع الامتحانات</div>' + html +
+    '<button class="btn-outline" style="width:100%;margin-top:0.8rem;font-size:0.85rem;" onclick="resetExamSchedule()">🔄 إعادة الجدول الأصلي</button>';
+}
+
+function startCountdown() {
+  if (countdownInterval) clearInterval(countdownInterval);
+  updateCountdown();
+  countdownInterval = setInterval(updateCountdown, 1000);
+}
+
+function updateCountdown() {
+  const now = new Date();
+  const upcoming = EXAM_SCHEDULE.filter(e => new Date(e.dt) > now).sort((a,b) => a.dt - b.dt);
+  const nameEl = document.getElementById('cd-exam-name');
+  const numsEl = document.getElementById('cd-numbers');
+  const todayEl = document.getElementById('cd-today-msg');
+  if (!nameEl) return;
+  if (upcoming.length === 0) {
+    // Check if any exam is today
+    const todayExam = EXAM_SCHEDULE.find(e => {
+      const dt = new Date(e.dt);
+      return dt.toDateString() === now.toDateString();
+    });
+    if (todayExam) {
+      nameEl.textContent = todayExam.name + ' — اليوم! 🔥';
+      numsEl.style.display = 'none';
+      todayEl.style.display = 'block';
+      todayEl.textContent = 'وفقتِ يا جنات! هيلو كيتي وياكِ 💗';
+    } else {
+      nameEl.textContent = 'ما في امتحانات قادمة 🎉';
+      numsEl.style.display = 'none';
+      todayEl.style.display = 'block';
+      todayEl.textContent = 'أضيفي امتحاناتك وراقبي العد التنازلي! 🌸';
+    }
+    return;
+  }
+  const next = upcoming[0];
+  const diff = new Date(next.dt) - now;
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+  nameEl.textContent = next.name;
+  document.getElementById('cd-days').textContent = String(days).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+  document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
+  document.getElementById('cd-secs').textContent = String(secs).padStart(2,'0');
+  numsEl.style.display = 'flex';
+  todayEl.style.display = 'none';
+}
+
+// Close schedule when clicking elsewhere
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeSchedModal(); });
+
+
+function resetExamSchedule() {
+  showConfirm('🔄', 'إعادة الجدول', 'هل تريدين إعادة ضبط الجدول الأصلي؟', function() {
+    localStorage.removeItem('jt_exams');
+    EXAM_SCHEDULE = DEFAULT_EXAMS.map(function(e){ return Object.assign({}, e); });
+    saveExams();
+    renderSchedList();
+    startCountdown();
+    showToast('تم إعادة الجدول الأصلي 🌸');
+  });
+}
+
+// INIT
+_move('s-welcome','0%','1',false);
+updateHome();
+</script>
+</body>
+</html>
